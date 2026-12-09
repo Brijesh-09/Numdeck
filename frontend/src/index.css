@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --background: #f7f7f9;
+  --panel: #ffffff;
+  --card: #ffffff;
+  --card-hover: #f2f2f5;
+  --foreground: #16161a;
+  --muted: #eeeef2;
+  --muted-foreground: #6b6b78;
+  --border: #e3e3e9;
+  --input: #dcdce3;
+  --primary: #7c3aed;
+  --primary-foreground: #ffffff;
+  --ring: #8b5cf6;
+  --destructive: #dc2626;
+  --success: #16a34a;
+  --warning: #d97706;
+  --key: #ffffff;
+  --key-shadow: 0 1px 0 #d8d8e0, 0 2px 6px rgb(0 0 0 / 0.06);
+}
+
+.dark {
+  --background: #0b0b0e;
+  --panel: #101014;
+  --card: #15151a;
+  --card-hover: #1b1b21;
+  --foreground: #ededf0;
+  --muted: #1d1d23;
+  --muted-foreground: #8a8a96;
+  --border: #24242c;
+  --input: #2a2a33;
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --ring: #a78bfa;
+  --destructive: #ef4444;
+  --success: #22c55e;
+  --warning: #f59e0b;
+  --key: #17171d;
+  --key-shadow: 0 1px 0 #0a0a0d, inset 0 1px 0 rgb(255 255 255 / 0.04);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-panel: var(--panel);
+  --color-card: var(--card);
+  --color-card-hover: var(--card-hover);
+  --color-foreground: var(--foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-ring: var(--ring);
+  --color-destructive: var(--destructive);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-key: var(--key);
+  --font-sans: "Segoe UI Variable Text", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --font-display: "Segoe UI Variable Display", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "Cascadia Code", "Cascadia Mono", Consolas, ui-monospace, monospace;
+  --radius-xl: 14px;
+  --radius-2xl: 18px;
+  --animate-flash: flash 650ms ease-out;
+  --animate-in: fade-in 160ms ease-out;
+}
+
+@keyframes flash {
+  0% { box-shadow: 0 0 0 0 var(--flash, var(--primary)); transform: scale(0.97); }
+  40% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--flash, var(--primary)) 35%, transparent); transform: scale(1); }
+  100% { box-shadow: 0 0 0 0 transparent; }
+}
+@keyframes fade-in {
+  from { opacity: 0; transform: translateY(2px); }
+  to { opacity: 1; transform: none; }
+}
+
+* { border-color: var(--border); }
+html, body, #root { height: 100%; }
+body {
+  margin: 0;
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans);
+  font-size: 14px;
+  -webkit-font-smoothing: antialiased;
+  user-select: none;
+  overflow: hidden;
+}
+input, textarea, [contenteditable] { user-select: text; }
+::-webkit-scrollbar { width: 10px; height: 10px; }
+::-webkit-scrollbar-thumb { background: var(--input); border-radius: 10px; border: 3px solid transparent; background-clip: content-box; }
+::-webkit-scrollbar-track { background: transparent; }
+:focus-visible { outline: 2px solid var(--ring); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: 1ms !important; transition-duration: 1ms !important; }
+}

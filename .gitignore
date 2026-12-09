@@ -1,0 +1,27 @@
+# Build output
+build/bin/
+build/windows/installer/tmp/
+*.exe
+
+# Frontend
+frontend/node_modules/
+frontend/dist/*
+!frontend/dist/.gitkeep
+frontend/package.json.md5
+
+# Local data and logs (NUMDECK_DATA_DIR during development)
+*.log
+config.corrupt-*.json
+
+# Go test caches / scratch
+/tmp/
+
+# Secrets
+.env
+.env.*
+
+# Editors / OS
+.DS_Store
+.idea/
+.vscode/
+frontend/tsconfig.tsbuildinfo
