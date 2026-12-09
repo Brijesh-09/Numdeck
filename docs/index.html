@@ -3,766 +3,869 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NumDeck: turn your numeric keypad into a shortcut deck</title>
-<meta name="description" content="NumDeck turns keypad keys 1–9 into a deck of shortcuts, actions and workflows for Windows and macOS. Profiles, global hotkeys and a floating deck that never steals focus.">
-<meta property="og:title" content="NumDeck: your keypad, now a shortcut deck">
-<meta property="og:description" content="Turn keypad keys 1–9 into apps, actions and workflows on Windows and macOS.">
-<meta name="theme-color" content="#0b0b10">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='0' y2='1'%3E%3Cstop offset='0' stop-color='%23a78bfa'/%3E%3Cstop offset='1' stop-color='%236d28d9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='18' fill='url(%23g)'/%3E%3Cg fill='%23fff'%3E%3Crect x='14' y='14' width='9' height='9' rx='2.5'/%3E%3Crect x='27.5' y='14' width='9' height='9' rx='2.5'/%3E%3Crect x='41' y='14' width='9' height='9' rx='2.5'/%3E%3Crect x='14' y='27.5' width='9' height='9' rx='2.5'/%3E%3Crect x='27.5' y='27.5' width='9' height='9' rx='2.5'/%3E%3Crect x='41' y='27.5' width='9' height='9' rx='2.5'/%3E%3Crect x='14' y='41' width='9' height='9' rx='2.5'/%3E%3Crect x='27.5' y='41' width='9' height='9' rx='2.5'/%3E%3Crect x='41' y='41' width='9' height='9' rx='2.5'/%3E%3C/g%3E%3C/svg%3E">
+<title>NumDeck: nine keys, a hundred possibilities</title>
+<meta name="description" content="NumDeck turns the numeric keypad you already have into a shortcut deck. Open apps, run workflows and control your desktop. Free for Windows and macOS.">
+<meta property="og:title" content="NumDeck">
+<meta property="og:description" content="Turn your numeric keypad into a shortcut deck. Free for Windows and macOS.">
+<meta property="og:image" content="img/app-keypad.jpg">
+<meta name="theme-color" content="#f3f0e9">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%231c1b19'/%3E%3Cg fill='%23f3f0e9'%3E%3Crect x='7' y='7' width='5' height='5' rx='1'/%3E%3Crect x='13.5' y='7' width='5' height='5' rx='1'/%3E%3Crect x='20' y='7' width='5' height='5' rx='1'/%3E%3Crect x='7' y='13.5' width='5' height='5' rx='1'/%3E%3Crect x='13.5' y='13.5' width='5' height='5' rx='1' fill='%23e2531b'/%3E%3Crect x='20' y='13.5' width='5' height='5' rx='1'/%3E%3Crect x='7' y='20' width='5' height='5' rx='1'/%3E%3Crect x='13.5' y='20' width='5' height='5' rx='1'/%3E%3Crect x='20' y='20' width='5' height='5' rx='1'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
   :root {
-    --bg: #0b0b10;
-    --bg-2: #111118;
-    --card: #15151d;
-    --card-2: #1b1b25;
-    --line: #262633;
-    --line-2: #32324a;
-    --text: #f4f4f6;
-    --muted: #a1a1b3;
-    --dim: #6b6b80;
-    --violet: #8b5cf6;
-    --violet-2: #a78bfa;
-    --violet-3: #6d28d9;
-    --green: #34d399;
-    --amber: #f59e0b;
-    --radius: 18px;
-    --max: 1120px;
+    --paper: #f3f0e9;
+    --paper-2: #ebe7dd;
+    --ink: #1c1b19;
+    --ink-2: #3b3934;
+    --mute: #74706a;
+    --line: #d5cfc2;
+    --line-2: #c4bdae;
+    --accent: #e2531b;
+    --accent-ink: #b63d0d;
+    --case: #2a2926;
+    --case-2: #353430;
+    --sans: "Archivo", ui-sans-serif, -apple-system, "Segoe UI", Roboto, sans-serif;
+    --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+    --max: 1180px;
+    --gut: clamp(20px, 4vw, 40px);
   }
   * { box-sizing: border-box; }
   html { scroll-behavior: smooth; }
   body {
-    margin: 0;
-    background: var(--bg);
-    color: var(--text);
-    font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Inter, Roboto, system-ui, sans-serif;
-    font-size: 16px;
-    line-height: 1.6;
-    -webkit-font-smoothing: antialiased;
+    margin: 0; background: var(--paper); color: var(--ink);
+    font-family: var(--sans); font-size: 17px; line-height: 1.55;
+    -webkit-font-smoothing: antialiased; text-rendering: optimizeLegibility;
   }
   a { color: inherit; }
-  img, svg { display: block; }
-  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 24px; }
-  .glow {
-    position: absolute; inset: -20% -10% auto -10%; height: 760px; pointer-events: none; z-index: 0;
-    background:
-      radial-gradient(600px 380px at 70% 30%, rgba(139, 92, 246, .22), transparent 70%),
-      radial-gradient(520px 320px at 15% 10%, rgba(109, 40, 217, .16), transparent 70%);
-  }
+  img { display: block; max-width: 100%; height: auto; }
+  button { font: inherit; color: inherit; }
+  .wrap { max-width: var(--max); margin: 0 auto; padding: 0 var(--gut); }
+  .mono { font-family: var(--mono); font-size: 13px; letter-spacing: 0; }
+  .label { font-family: var(--mono); font-size: 12px; text-transform: uppercase; letter-spacing: .08em; color: var(--mute); }
+  :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
 
-  /* Nav */
-  nav {
-    position: sticky; top: 0; z-index: 20;
-    backdrop-filter: saturate(160%) blur(14px); -webkit-backdrop-filter: saturate(160%) blur(14px);
-    background: rgba(11, 11, 16, .72);
-    border-bottom: 1px solid rgba(255, 255, 255, .06);
-  }
-  nav .wrap { display: flex; align-items: center; gap: 28px; height: 64px; }
-  .brand { display: flex; align-items: center; gap: 10px; font-weight: 700; letter-spacing: -.01em; text-decoration: none; font-size: 17px; }
-  .nav-links { display: flex; gap: 22px; margin-left: auto; font-size: 14px; color: var(--muted); }
-  .nav-links a { text-decoration: none; transition: color .15s; }
-  .nav-links a:hover { color: var(--text); }
-  .nav-cta { margin-left: 6px; }
-  @media (max-width: 760px) { .nav-links .hide-sm { display: none; } }
+  h1, h2, h3 { font-stretch: 108%; letter-spacing: -.025em; margin: 0; }
+  h1 { font-size: clamp(44px, 6vw, 92px); line-height: .94; font-weight: 820; letter-spacing: -.04em; }
+  h2 { font-size: clamp(32px, 4.2vw, 54px); line-height: 1.0; font-weight: 780; }
+  h3 { font-size: 19px; line-height: 1.25; font-weight: 700; letter-spacing: -.01em; font-stretch: 100%; }
+  p { margin: 0; }
+  .lede { font-size: 19px; color: var(--ink-2); max-width: 30em; }
 
-  /* Logo tile */
-  .logo {
-    width: 30px; height: 30px; border-radius: 9px; flex: none;
-    background: linear-gradient(180deg, var(--violet-2), var(--violet-3));
-    display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.6px; padding: 6.5px;
-    box-shadow: 0 4px 14px rgba(139, 92, 246, .35), inset 0 1px 0 rgba(255, 255, 255, .28);
-  }
-  .logo i { background: rgba(255, 255, 255, .82); border-radius: 1.6px; }
-  .logo i:nth-child(5) { background: #fff; }
+  /* ── Nav ─────────────────────────────── */
+  .nav { border-bottom: 1px solid var(--line); }
+  .nav .wrap { display: flex; align-items: center; height: 60px; gap: 28px; }
+  .mark { display: flex; align-items: center; gap: 10px; font-weight: 800; font-stretch: 112%; letter-spacing: -.02em; font-size: 18px; text-decoration: none; }
+  .glyph { display: grid; grid-template-columns: repeat(3, 5px); gap: 2px; padding: 4px; background: var(--ink); border-radius: 5px; }
+  .glyph i { width: 5px; height: 5px; border-radius: 1.2px; background: var(--paper); }
+  .glyph i:nth-child(5) { background: var(--accent); }
+  .nav-links { margin-left: auto; display: flex; gap: 26px; font-size: 15px; }
+  .nav-links a { text-decoration: none; color: var(--ink-2); }
+  .nav-links a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
+  .nav-links .dl { color: var(--ink); font-weight: 650; }
+  @media (max-width: 640px) { .nav-links .opt { display: none; } }
 
-  /* Buttons */
+  /* ── Buttons ─────────────────────────── */
   .btn {
-    display: inline-flex; align-items: center; gap: 10px; justify-content: center;
-    padding: 12px 20px; border-radius: 12px; font-weight: 600; font-size: 15px;
-    text-decoration: none; border: 1px solid transparent; cursor: pointer;
-    transition: transform .15s ease, background .15s, border-color .15s, box-shadow .15s;
-    white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 12px; padding: 15px 22px 15px 24px;
+    background: var(--ink); color: var(--paper); text-decoration: none; font-weight: 650; font-size: 16px;
+    border-radius: 6px; border: 0; cursor: pointer;
+    box-shadow: 0 3px 0 #000;
+    transition: transform .06s, box-shadow .06s, background .15s;
   }
-  .btn:active { transform: translateY(1px); }
-  .btn-primary {
-    background: linear-gradient(180deg, #9b6cff, #7c3aed); color: #fff;
-    box-shadow: 0 8px 28px rgba(124, 58, 237, .38), inset 0 1px 0 rgba(255, 255, 255, .25);
-  }
-  .btn-primary:hover { box-shadow: 0 10px 34px rgba(124, 58, 237, .5), inset 0 1px 0 rgba(255, 255, 255, .25); }
-  .btn-ghost { background: rgba(255, 255, 255, .04); border-color: var(--line-2); color: var(--text); }
-  .btn-ghost:hover { background: rgba(255, 255, 255, .08); }
-  .btn-sm { padding: 8px 14px; font-size: 14px; border-radius: 10px; }
-  .btn svg { width: 18px; height: 18px; }
+  .btn:hover { background: #000; }
+  .btn:active { transform: translateY(3px); box-shadow: 0 0 0 #000; }
+  .btn .k { font-family: var(--mono); font-size: 12px; color: var(--accent); }
 
-  /* Hero */
-  header.hero { position: relative; overflow: hidden; }
-  .hero .wrap { position: relative; z-index: 1; display: grid; grid-template-columns: minmax(0,1.05fr) minmax(0,.95fr); gap: 56px; align-items: center; padding-top: 84px; padding-bottom: 96px; }
-  @media (max-width: 940px) { .hero .wrap { grid-template-columns: minmax(0,1fr); gap: 48px; padding-top: 56px; } }
-  .eyebrow {
-    display: inline-flex; align-items: center; gap: 8px; font-size: 13px; color: var(--violet-2);
-    background: rgba(139, 92, 246, .1); border: 1px solid rgba(139, 92, 246, .28);
-    padding: 5px 12px; border-radius: 999px; font-weight: 500;
-  }
-  .eyebrow .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--violet-2); box-shadow: 0 0 10px var(--violet-2); }
-  h1 { font-size: clamp(40px, 5.6vw, 64px); line-height: 1.04; letter-spacing: -.035em; margin: 22px 0 20px; font-weight: 750; }
-  h1 .grad { background: linear-gradient(90deg, #c4b5fd, #8b5cf6 60%, #a78bfa); -webkit-background-clip: text; background-clip: text; color: transparent; }
-  .lead { font-size: 19px; color: var(--muted); max-width: 560px; margin: 0 0 32px; }
-  .cta-row { display: flex; flex-wrap: wrap; gap: 12px; align-items: center; }
-  .cta-note { font-size: 13px; color: var(--dim); margin-top: 16px; }
-  .cta-note a { color: var(--muted); }
+  /* ── Hero ────────────────────────────── */
+  .hero .wrap { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 6fr); gap: clamp(32px, 6vw, 88px); align-items: center; padding-top: clamp(48px, 8vw, 104px); padding-bottom: clamp(64px, 9vw, 120px); }
+  @media (max-width: 900px) { .hero .wrap { grid-template-columns: minmax(0, 1fr); } }
+  .hero h1 em { font-style: normal; color: var(--mute); }
+  .hero .lede { margin: 28px 0 36px; }
+  .avail { margin-top: 22px; color: var(--mute); line-height: 1.8; }
+  .avail b { color: var(--ink-2); font-weight: 500; }
 
-  /* Demo deck */
-  .demo { position: relative; justify-self: center; width: 100%; max-width: 440px; }
-  .demo-frame {
-    position: relative; border-radius: 26px; padding: 18px;
-    background: linear-gradient(180deg, rgba(30, 30, 42, .9), rgba(18, 18, 26, .92));
-    border: 1px solid rgba(255, 255, 255, .08);
-    box-shadow: 0 40px 100px rgba(0, 0, 0, .55), 0 0 0 1px rgba(139, 92, 246, .08), inset 0 1px 0 rgba(255, 255, 255, .06);
+  /* Physical keypad */
+  .pad-wrap { justify-self: center; width: 100%; max-width: 520px; }
+  .pad {
+    background: linear-gradient(180deg, var(--case-2), var(--case) 30%);
+    border-radius: 22px; padding: 18px 20px 24px;
+    box-shadow: 0 1px 0 rgba(255,255,255,.08) inset, 0 30px 50px -20px rgba(40, 30, 10, .45), 0 2px 0 #151412;
   }
-  .deck-head { display: flex; align-items: center; gap: 10px; padding: 2px 4px 14px; }
-  .deck-head .logo { width: 22px; height: 22px; border-radius: 7px; padding: 5px; gap: 2px; }
-  .deck-head .title { font-weight: 650; font-size: 15px; }
-  .deck-head .status { margin-left: auto; width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); }
-  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
-  @media (max-width: 420px) { .grid { gap: 7px; } .demo-frame { padding: 14px; } .key .name { font-size: 11px; } }
-  .key {
-    position: relative; aspect-ratio: 1.12; border-radius: 16px; background: var(--card-2);
-    border: 1px solid rgba(255, 255, 255, .05);
-    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px;
-    cursor: pointer; user-select: none; transition: transform .12s ease, background .2s, border-color .2s, box-shadow .2s;
-    padding: 8px; text-align: center;
+  .lamps { display: flex; gap: 18px; padding: 0 4px 14px; align-items: center; }
+  .lamp { display: flex; align-items: center; gap: 7px; font-family: var(--mono); font-size: 10px; letter-spacing: .1em; color: #8d877c; }
+  .lamp i { width: 7px; height: 7px; border-radius: 50%; background: #4a4843; transition: background .15s, box-shadow .15s; }
+  .lamp.on i { background: var(--accent); box-shadow: 0 0 8px var(--accent); }
+  .lamp-profile { margin-left: auto; color: #b8b2a6; }
+  .keys { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); grid-auto-rows: minmax(64px, auto); gap: 9px; }
+  .cap {
+    position: relative; border: 0; border-radius: 9px; padding: 9px 10px 10px; text-align: left; cursor: pointer;
+    background: linear-gradient(180deg, #fbfaf6, #eeeae1);
+    box-shadow: 0 1px 0 #fff inset, 0 -3px 0 rgba(60, 50, 30, .07) inset, 0 4px 0 #bdb5a4, 0 6px 8px rgba(0,0,0,.35);
+    transition: transform 70ms ease-out, box-shadow 70ms ease-out, background .2s;
+    display: flex; flex-direction: column; justify-content: space-between; min-height: 64px; aspect-ratio: 1 / .92;
+    color: var(--ink); -webkit-tap-highlight-color: transparent;
   }
-  .key:hover { background: #20202c; border-color: rgba(255, 255, 255, .1); }
-  .key .num { position: absolute; top: 7px; left: 10px; font-size: 11px; color: var(--dim); font-variant-numeric: tabular-nums; }
-  .key svg { width: 24px; height: 24px; }
-  .key .name { font-size: 12px; font-weight: 600; color: #e7e7ee; line-height: 1.2; max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .key.hit { transform: scale(.95); background: color-mix(in srgb, var(--accent) 26%, var(--card-2)); border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 0 28px color-mix(in srgb, var(--accent) 45%, transparent); }
-  .profiles { display: flex; gap: 6px; flex-wrap: wrap; justify-content: center; margin-top: 18px; }
-  .chip {
-    font-size: 12.5px; padding: 6px 12px; border-radius: 999px; border: 1px solid var(--line-2);
-    background: transparent; color: var(--muted); cursor: pointer; font-family: inherit; transition: all .15s;
+  .cap .n { font-family: var(--mono); font-weight: 700; font-size: 15px; line-height: 1; }
+  .cap .a { font-size: 11.5px; line-height: 1.2; color: var(--ink-2); font-weight: 520; font-stretch: 92%; overflow: hidden; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; }
+  .cap.sym { justify-content: center; align-items: center; }
+  .cap.sym .n { font-weight: 500; color: var(--mute); font-size: 14px; }
+  .cap.sym .s { font-family: var(--mono); font-size: 9px; color: var(--mute); letter-spacing: .06em; margin-top: 4px; }
+  .cap.tall { grid-row: span 2; aspect-ratio: auto; }
+  .cap.wide { grid-column: span 2; aspect-ratio: auto; }
+  .cap.enter { background: linear-gradient(180deg, #ee6a33, var(--accent)); box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 4px 0 var(--accent-ink), 0 6px 8px rgba(0,0,0,.35); }
+  .cap.enter .n, .cap.enter .s { color: #fff3ea; }
+  .cap.down, .cap:active { transform: translateY(3px); box-shadow: 0 1px 0 #fff inset, 0 -2px 0 rgba(60,50,30,.07) inset, 0 1px 0 #bdb5a4, 0 2px 3px rgba(0,0,0,.3); }
+  .cap.enter.down, .cap.enter:active { box-shadow: 0 1px 0 rgba(255,255,255,.35) inset, 0 1px 0 var(--accent-ink), 0 2px 3px rgba(0,0,0,.3); }
+  .cap.hot::after { content: ""; position: absolute; right: 9px; top: 10px; width: 6px; height: 6px; border-radius: 50%; background: var(--accent); }
+  .pad.off .cap.digit .a { opacity: .35; }
+  .readout {
+    margin-top: 18px; padding: 12px 14px; border: 1px solid var(--line); border-radius: 6px; background: #faf8f3;
+    font-family: var(--mono); font-size: 13px; color: var(--ink-2); min-height: 46px; display: flex; gap: 12px; align-items: baseline; overflow: hidden; white-space: nowrap;
   }
-  .chip:hover { color: var(--text); border-color: #4a4a66; }
-  .chip.on { background: rgba(139, 92, 246, .16); color: #e9e3ff; border-color: rgba(139, 92, 246, .55); }
-  .toast {
-    position: absolute; left: 50%; bottom: -54px; transform: translate(-50%, 6px); opacity: 0;
-    background: #1d1d28; border: 1px solid var(--line-2); color: var(--text); font-size: 13px;
-    padding: 8px 14px; border-radius: 10px; white-space: nowrap; transition: opacity .2s, transform .2s;
-    display: flex; align-items: center; gap: 8px;
-  }
-  .toast.show { opacity: 1; transform: translate(-50%, 0); }
-  .toast .ok { width: 7px; height: 7px; border-radius: 50%; background: var(--green); }
-  .demo-hint { text-align: center; color: var(--dim); font-size: 13px; margin-top: 70px; }
-  kbd {
-    font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12px; color: var(--text);
-    background: #1c1c27; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 6px; padding: 1px 6px;
-  }
+  .readout .p { color: var(--accent); }
+  .readout .t { overflow: hidden; text-overflow: ellipsis; }
+  .readout .t b { color: var(--ink); font-weight: 700; }
+  .readout .t span { color: var(--mute); }
+  .hint { margin-top: 10px; color: var(--mute); }
+  @media (hover: none) { .hint { display: none; } }
+  kbd { font-family: var(--mono); font-size: 12px; border: 1px solid var(--line-2); border-bottom-width: 2px; border-radius: 4px; padding: 0 5px; background: #faf8f3; color: var(--ink); }
+  @media (max-width: 520px) { .pad { padding: 14px 14px 18px; } .keys { gap: 7px; } .cap { padding: 7px 7px 8px; min-height: 56px; } .cap .a { font-size: 10px; } .cap .n { font-size: 13px; } }
 
-  /* Sections */
-  section { padding: 96px 0; position: relative; }
-  section.alt { background: linear-gradient(180deg, transparent, rgba(255, 255, 255, .015) 20%, rgba(255, 255, 255, .015) 80%, transparent); }
-  .kicker { color: var(--violet-2); font-size: 13px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase; }
-  h2 { font-size: clamp(30px, 3.6vw, 42px); line-height: 1.12; letter-spacing: -.025em; margin: 10px 0 14px; font-weight: 720; }
-  .sub { color: var(--muted); font-size: 17px; max-width: 640px; margin: 0; }
-  .head { margin-bottom: 48px; }
-  .head.center { text-align: center; }
-  .head.center .sub { margin: 0 auto; }
+  /* ── Sections ────────────────────────── */
+  section { border-top: 1px solid var(--line); }
+  .sec { padding: clamp(64px, 9vw, 120px) 0; }
+  .sec-head { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 40px; align-items: end; margin-bottom: clamp(36px, 5vw, 64px); }
+  .sec-head .label { grid-column: 1 / -1; margin-bottom: -18px; }
+  .sec-head p { color: var(--ink-2); max-width: 30em; }
+  @media (max-width: 860px) { .sec-head { grid-template-columns: minmax(0, 1fr); gap: 18px; } .sec-head .label { margin-bottom: 0; } }
 
-  /* Features */
-  .features { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
-  @media (max-width: 940px) { .features { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 600px) { .features { grid-template-columns: 1fr; } }
-  .feature {
-    background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 24px;
-    transition: border-color .2s, transform .2s;
-  }
-  .feature:hover { border-color: var(--line-2); transform: translateY(-2px); }
-  .ficon {
-    width: 40px; height: 40px; border-radius: 11px; display: grid; place-items: center; margin-bottom: 16px;
-    background: rgba(139, 92, 246, .12); border: 1px solid rgba(139, 92, 246, .25); color: var(--violet-2);
-  }
-  .ficon svg { width: 20px; height: 20px; }
-  .feature h3 { margin: 0 0 6px; font-size: 17px; letter-spacing: -.01em; }
-  .feature p { margin: 0; color: var(--muted); font-size: 15px; }
+  /* How it works: a trace across three columns */
+  .trace { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .stage-col { padding: 24px 28px 30px 0; position: relative; transition: opacity .3s; }
+  .stage-col + .stage-col { padding-left: 28px; border-left: 1px solid var(--line); }
+  .stage-col .num { font-family: var(--mono); font-size: 12px; color: var(--mute); }
+  .stage-col h3 { margin: 10px 0 8px; }
+  .stage-col p { color: var(--ink-2); font-size: 15.5px; }
+  .stage-col .val { margin-top: 20px; font-family: var(--mono); font-size: 13.5px; padding: 10px 12px; background: #faf8f3; border: 1px solid var(--line); border-radius: 5px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; transition: border-color .2s, background .2s; }
+  .stage-col.lit .val { border-color: var(--accent); background: #fff; }
+  .stage-col.lit .num { color: var(--accent); }
+  .trace.dim .stage-col:not(.lit) { opacity: .45; }
+  .trace-foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; margin-top: 18px; color: var(--mute); }
+  @media (max-width: 860px) { .trace { grid-template-columns: minmax(0, 1fr); } .stage-col + .stage-col { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
 
-  /* Steps */
-  .steps { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; counter-reset: s; }
-  @media (max-width: 860px) { .steps { grid-template-columns: 1fr; } }
-  .step { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 26px; position: relative; }
-  .step::before {
-    counter-increment: s; content: counter(s);
-    display: grid; place-items: center; width: 34px; height: 34px; border-radius: 10px; margin-bottom: 16px;
-    font-weight: 700; color: #fff; background: linear-gradient(180deg, var(--violet-2), var(--violet-3));
-    box-shadow: 0 6px 18px rgba(139, 92, 246, .35);
-  }
-  .step h3 { margin: 0 0 6px; font-size: 17px; }
-  .step p { margin: 0; color: var(--muted); font-size: 15px; }
+  .shot { margin-top: clamp(56px, 7vw, 88px); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 3fr); gap: 40px; align-items: start; }
+  .shot figcaption { padding-top: 6px; }
+  .shot figcaption h3 { margin-bottom: 10px; }
+  .shot figcaption p { color: var(--ink-2); font-size: 15.5px; }
+  .frame { border-radius: 10px; overflow: hidden; background: #0e0e12; box-shadow: 0 0 0 1px rgba(0,0,0,.12), 0 24px 50px -24px rgba(40, 30, 10, .5); }
+  .frame .bar { height: 28px; background: #1a1a1f; display: flex; align-items: center; gap: 7px; padding: 0 12px; }
+  .frame .bar i { width: 10px; height: 10px; border-radius: 50%; background: #3a3a42; }
+  .frame .bar span { margin-left: 10px; font-family: var(--mono); font-size: 11px; color: #8a8a96; }
+  figure { margin: 0; }
+  @media (max-width: 860px) { .shot { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
 
-  /* Overlay showcase */
-  .split { display: grid; grid-template-columns: 1fr 1fr; gap: 56px; align-items: center; }
-  @media (max-width: 900px) { .split { grid-template-columns: minmax(0,1fr); } }
-  .checks { list-style: none; padding: 0; margin: 26px 0 0; display: grid; gap: 12px; }
-  .checks li { display: flex; gap: 12px; color: var(--muted); font-size: 15.5px; }
-  .checks li b { color: var(--text); font-weight: 600; }
-  .checks svg { width: 20px; height: 20px; flex: none; color: var(--violet-2); margin-top: 2px; }
-  .screen {
-    position: relative; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden;
-    background:
-      radial-gradient(500px 260px at 80% 0%, rgba(139, 92, 246, .30), transparent 70%),
-      radial-gradient(420px 240px at 0% 100%, rgba(56, 189, 248, .14), transparent 70%),
-      linear-gradient(160deg, #1a1830, #0f0f18);
-    border: 1px solid rgba(255, 255, 255, .08);
-    box-shadow: 0 30px 80px rgba(0, 0, 0, .5);
+  /* Overlay: charcoal band */
+  .dark { background: var(--case); color: #ece8df; border-top: 0; }
+  .dark .label { color: #9a948a; }
+  .ov { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 8fr); gap: clamp(28px, 4vw, 56px); align-items: center; }
+  @media (max-width: 900px) { .ov { grid-template-columns: minmax(0, 1fr); } }
+  .facts { list-style: none; margin: 0; padding: 0; border-top: 1px solid #45433e; }
+  .facts li { display: grid; grid-template-columns: 96px minmax(0, 1fr); gap: 14px; padding: 14px 0; border-bottom: 1px solid #45433e; font-size: 15.5px; color: #d6d1c7; }
+  .facts li .mono { color: var(--accent); font-size: 12px; padding-top: 3px; }
+  .ctrl { display: flex; flex-wrap: wrap; gap: 10px 20px; align-items: center; margin-top: 22px; font-family: var(--mono); font-size: 12px; color: #a9a397; }
+  .ctrl input[type=range] { accent-color: var(--accent); width: 120px; vertical-align: middle; }
+  .ctrl kbd { background: #3a3833; color: #ece8df; border-color: #55524b; }
+  .seg { display: inline-flex; border: 1px solid #55524b; border-radius: 5px; overflow: hidden; }
+  .seg button { background: none; border: 0; padding: 6px 10px; cursor: pointer; color: #c9c3b8; font-family: var(--mono); font-size: 12px; }
+  .seg button[aria-pressed=true] { background: #ece8df; color: var(--ink); }
+  .desk {
+    position: relative; aspect-ratio: 16 / 10; border-radius: 12px; overflow: hidden;
+    background: #1f1e1c; border: 1px solid #45433e;
+    background-image: linear-gradient(#24231f 1px, transparent 1px), linear-gradient(90deg, #24231f 1px, transparent 1px);
+    background-size: 32px 32px;
   }
-  .screen .menubar { height: 22px; background: rgba(0, 0, 0, .28); display: flex; align-items: center; gap: 8px; padding: 0 12px; }
-  .screen .menubar i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .25); }
-  .screen .win {
-    position: absolute; left: 26%; top: 18%; width: 56%; height: 62%; border-radius: 12px;
-    background: rgba(24, 24, 34, .75); border: 1px solid rgba(255, 255, 255, .06);
+  .desk .menu { position: absolute; inset: 0 0 auto; height: 22px; border-bottom: 1px solid #3c3a35; background: #1a1917; }
+  .desk .w { position: absolute; border: 1px solid #4a4741; border-radius: 7px; background: #262522; }
+  .desk .w::before { content: attr(data-t); position: absolute; left: 10px; top: 6px; font-family: var(--mono); font-size: 10.5px; color: #8b867c; }
+  .desk .w::after { content: ""; position: absolute; inset: 26px 10px 10px; border-top: 1px solid #3a3833; background: repeating-linear-gradient(180deg, transparent 0 13px, #2f2e2a 13px 14px); }
+  /* Deck model, same layout as the app's overlay */
+  .deck {
+    position: absolute; top: 50%; width: 31%; padding: 1.5%; border-radius: 12px;
+    background: rgba(24, 24, 30, .92); border: 1px solid rgba(255,255,255,.1);
+    transform: translateY(-50%); opacity: var(--op); transition: opacity .25s, transform .25s;
+    transform-origin: right center;
   }
-  .screen .win::before { content: ""; position: absolute; inset: 14px 16px auto; height: 8px; border-radius: 4px; background: rgba(255, 255, 255, .06); width: 40%; }
-  .screen .win::after { content: ""; position: absolute; inset: 36px 16px 16px; border-radius: 8px; background: repeating-linear-gradient(180deg, rgba(255, 255, 255, .04) 0 8px, transparent 8px 20px); }
-  .mini-deck {
-    position: absolute; right: 2.2%; top: 50%; transform: translateY(-50%); width: 27%;
-    background: rgba(18, 18, 24, .55); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px);
-    border: 1px solid rgba(255, 255, 255, .09); border-radius: 12px; padding: 2.2%;
-    transition: opacity .35s, transform .35s;
+  .deck.left { transform-origin: left center; }
+  .deck .dh { display: flex; align-items: center; gap: 8px; padding: 1% 2% 4%; min-height: 26px; }
+  .deck .dh .t { font-weight: 650; font-size: clamp(10px, 1.2vw, 13px); color: #f2f2f5; }
+  .deck .dh .st { margin-left: auto; width: 6px; height: 6px; border-radius: 50%; background: #34d399; }
+  .deck .dg { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 5px; }
+  .deck .dc { position: relative; border-radius: 7px; background: #23232c; aspect-ratio: 1.25; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; transition: background .15s, box-shadow .15s; }
+  .deck .dc i { width: 30%; aspect-ratio: 1; border-radius: 3px; background: var(--c); opacity: .85; }
+  .deck .dc span { font-size: clamp(7px, .8vw, 9.5px); color: #d4d4dc; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; max-width: 92%; }
+  .deck .dc b { position: absolute; left: 6%; top: 4%; font-family: var(--mono); font-size: clamp(6px, .7vw, 8px); color: #7c7c88; font-weight: 400; }
+  .deck .dc.flash { background: #3b2c64; box-shadow: 0 0 0 1px #a78bfa; }
+  .tab { /* the app's edge icon */
+    position: absolute; top: 50%; width: 26px; height: 26px; border-radius: 7px; border: 0; padding: 5px; cursor: pointer;
+    background: linear-gradient(180deg, #a78bfa, #6d28d9); display: grid; grid-template-columns: repeat(3, 1fr); gap: 2px;
+    transform: translateY(-50%); transition: width .25s, height .25s, opacity .2s;
+    box-shadow: 0 3px 8px rgba(0,0,0,.45); z-index: 2;
   }
-  .mini-deck .mh { display: flex; align-items: center; gap: 6px; margin-bottom: 7%; }
-  .mini-deck .mh .logo { width: 14px; height: 14px; border-radius: 4px; padding: 3px; gap: 1.2px; box-shadow: none; }
-  .mini-deck .mh span { height: 5px; width: 46%; border-radius: 3px; background: rgba(255, 255, 255, .45); }
-  .mini-deck .mh em { margin-left: auto; width: 5px; height: 5px; border-radius: 50%; background: var(--green); }
-  .mini-deck .mg { display: grid; grid-template-columns: repeat(3, 1fr); gap: 5%; }
-  .mini-deck .mg b { aspect-ratio: 1.2; border-radius: 5px; background: rgba(255, 255, 255, .07); position: relative; }
-  .mini-deck .mg b::after { content: ""; position: absolute; left: 34%; top: 26%; width: 32%; height: 32%; border-radius: 3px; background: var(--c, #8b5cf6); opacity: .8; }
-  .mini-deck .mg b.flash { background: rgba(139, 92, 246, .38); box-shadow: 0 0 0 1px #8b5cf6; }
-  .edge-icon {
-    position: absolute; right: 1.2%; top: 50%; transform: translateY(-50%) scale(.6); opacity: 0;
-    width: 22px; height: 22px; border-radius: 7px; padding: 5px; gap: 2px; transition: opacity .35s, transform .35s;
-  }
-  .screen.closed .mini-deck { opacity: 0; transform: translateY(-50%) translateX(12px); }
-  .screen.closed .edge-icon { opacity: 1; transform: translateY(-50%) scale(1); }
-  .screen-cap { text-align: center; color: var(--dim); font-size: 13px; margin-top: 14px; }
+  .tab i { background: rgba(255,255,255,.85); border-radius: 1.5px; }
+  .desk.open .tab { width: 18px; height: 18px; padding: 3.5px; gap: 1.5px; border-radius: 5px; transform: none; }
+  .desk.closed .deck { opacity: 0; transform: translateY(-50%) scale(.92); pointer-events: none; }
+  .ov-cap { margin-top: 14px; font-family: var(--mono); font-size: 12px; color: #9a948a; }
 
-  /* Templates */
-  .templates { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
-  @media (max-width: 960px) { .templates { grid-template-columns: repeat(2, 1fr); } }
-  @media (max-width: 520px) { .templates { grid-template-columns: 1fr; } }
-  .tpl { background: var(--card); border: 1px solid var(--line); border-radius: 16px; padding: 18px; }
-  .tpl h3 { margin: 0 0 4px; font-size: 15.5px; }
-  .tpl p { margin: 0 0 12px; color: var(--muted); font-size: 13.5px; line-height: 1.5; }
-  .tpl .mini { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px; }
-  .tpl .mini span { font-size: 10.5px; color: #cfcfdc; background: var(--card-2); border-radius: 6px; padding: 4px 2px; text-align: center; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  /* Workflow */
+  .wf { display: grid; grid-template-columns: minmax(0, 5fr) minmax(0, 7fr); gap: clamp(28px, 5vw, 72px); align-items: start; }
+  @media (max-width: 900px) { .wf { grid-template-columns: minmax(0, 1fr); } }
+  .wf-run { display: flex; align-items: center; gap: 16px; margin: 28px 0 22px; }
+  .cap.solo { width: 74px; height: 74px; aspect-ratio: auto; flex: none; }
+  .wf-run .mono { color: var(--mute); }
+  .steps { list-style: none; padding: 0; margin: 0; border-top: 2px solid var(--ink); }
+  .steps li { display: grid; grid-template-columns: 26px minmax(0, 1fr) 58px 22px; gap: 0 10px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); font-size: 15.5px; }
+  .steps li .i { font-family: var(--mono); font-size: 12px; color: var(--mute); }
+  .steps li .d { color: var(--mute); font-size: 13.5px; }
+  .steps li .ts { font-family: var(--mono); font-size: 12px; color: var(--mute); text-align: right; }
+  .steps li .s { width: 14px; height: 14px; border-radius: 50%; border: 1.5px solid var(--line-2); justify-self: end; position: relative; }
+  .steps li.run .s { border-color: var(--accent); border-right-color: transparent; animation: spin .7s linear infinite; }
+  .steps li.done .s { background: var(--ink); border-color: var(--ink); }
+  .steps li.done .s::after { content: ""; position: absolute; left: 3.5px; top: 1.5px; width: 3px; height: 6px; border: solid var(--paper); border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .steps li .bar { grid-column: 2 / 4; height: 2px; background: var(--line); margin-top: 8px; position: relative; overflow: hidden; visibility: hidden; }
+  .steps li.wait .bar { visibility: visible; }
+  .steps li .bar i { position: absolute; inset: 0 auto 0 0; width: 0; background: var(--accent); }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .wf-note { margin-top: 18px; color: var(--mute); font-size: 14.5px; }
+  .launch { position: relative; aspect-ratio: 4 / 3; border: 1px solid var(--line-2); border-radius: 10px; background: #faf8f3; overflow: hidden;
+    background-image: radial-gradient(circle, #ddd7ca 1px, transparent 1.2px); background-size: 18px 18px; }
+  .launch .lw { position: absolute; border-radius: 8px; background: #fff; border: 1px solid var(--line-2); box-shadow: 0 14px 30px -14px rgba(40, 30, 10, .4); opacity: 0; transform: translateY(14px) scale(.97); transition: opacity .35s, transform .45s cubic-bezier(.2,.8,.2,1); overflow: hidden; }
+  .launch .lw.in { opacity: 1; transform: none; }
+  .launch .lw header { height: 26px; display: flex; align-items: center; gap: 8px; padding: 0 10px; border-bottom: 1px solid var(--line); font-family: var(--mono); font-size: 11px; color: var(--ink-2); background: var(--paper-2); }
+  .launch .lw header i { width: 8px; height: 8px; border-radius: 2px; background: var(--c); }
+  .launch .lw .body { padding: 10px; display: grid; gap: 6px; }
+  .launch .lw .body span { height: 6px; border-radius: 3px; background: #ebe7dd; }
+  .launch .lw.dark-w { background: #1e1e22; border-color: #33333a; }
+  .launch .lw.dark-w header { background: #2a2a30; color: #c5c5cf; border-color: #33333a; }
+  .launch .lw.dark-w .body span { background: #33333b; }
+  .launch .empty { position: absolute; inset: 0; display: grid; place-items: center; font-family: var(--mono); font-size: 13px; color: var(--mute); transition: opacity .3s; }
+  .wf-shot { margin-top: clamp(40px, 6vw, 72px); }
+  .wf-shot figcaption { margin-top: 12px; color: var(--mute); }
 
-  /* Download */
-  .dl { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
-  @media (max-width: 820px) { .dl { grid-template-columns: minmax(0, 1fr); } }
-  .dl-card {
-    background: var(--card); border: 1px solid var(--line); border-radius: 22px; padding: 28px; display: flex; flex-direction: column;
-    transition: border-color .2s, box-shadow .2s;
-  }
-  .dl-card.yours { border-color: rgba(139, 92, 246, .55); box-shadow: 0 0 0 1px rgba(139, 92, 246, .25), 0 20px 60px rgba(124, 58, 237, .14); }
-  .dl-top { display: flex; align-items: center; gap: 14px; margin-bottom: 18px; }
-  .os-icon { width: 46px; height: 46px; border-radius: 13px; display: grid; place-items: center; background: var(--card-2); border: 1px solid var(--line-2); }
-  .os-icon svg { width: 24px; height: 24px; }
-  .dl-top h3 { margin: 0; font-size: 20px; }
-  .dl-top .meta { color: var(--dim); font-size: 13px; }
-  .badge { margin-left: auto; font-size: 11.5px; font-weight: 600; padding: 4px 10px; border-radius: 999px; letter-spacing: .02em; }
-  .badge.you { background: rgba(139, 92, 246, .16); color: #d8ccff; border: 1px solid rgba(139, 92, 246, .45); display: none; }
-  .dl-card.yours .badge.you { display: inline-block; }
-  .badge.preview { background: rgba(245, 158, 11, .12); color: #fcd34d; border: 1px solid rgba(245, 158, 11, .35); }
-  .dl-card ol { margin: 6px 0 22px; padding-left: 20px; color: var(--muted); font-size: 14.5px; display: grid; gap: 7px; }
-  .dl-card ol b { color: var(--text); font-weight: 600; }
-  .dl-card .btn { margin-top: auto; }
-  .req { margin-top: 12px; font-size: 13px; color: var(--dim); }
-  .note {
-    min-width: 0;
-    margin-top: 18px; padding: 14px 18px; border-radius: 14px; font-size: 14px; color: var(--muted);
-    background: rgba(255, 255, 255, .025); border: 1px solid var(--line);
-  }
-  .note b { color: var(--text); }
-  code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: .9em; background: #1c1c27; border: 1px solid var(--line); padding: 1px 6px; border-radius: 6px; color: #e2dcff; }
-  pre {
-    margin: 12px 0 0; padding: 16px 18px; background: #0f0f16; border: 1px solid var(--line); border-radius: 12px;
-    overflow-x: auto; font-size: 13.5px; line-height: 1.7; color: #d9d9e6;
-  }
-  pre code { background: none; border: none; padding: 0; color: inherit; }
+  /* Profiles */
+  .pf { display: grid; grid-template-columns: minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr); gap: clamp(24px, 4vw, 56px); align-items: start; }
+  @media (max-width: 960px) { .pf { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .pf .lib { grid-column: 1 / -1; } }
+  @media (max-width: 640px) { .pf { grid-template-columns: minmax(0, 1fr); } }
+  .plist { list-style: none; margin: 0; padding: 0; border-top: 2px solid var(--ink); }
+  .plist button { width: 100%; display: grid; grid-template-columns: 30px minmax(0, 1fr); gap: 2px 10px; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--line); padding: 14px 0; cursor: pointer; }
+  .plist .mono { color: var(--mute); padding-top: 3px; }
+  .plist b { font-weight: 700; font-size: 17px; }
+  .plist small { grid-column: 2; color: var(--mute); font-size: 14.5px; }
+  .plist button[aria-selected=true] .mono { color: var(--accent); }
+  .plist button[aria-selected=true] b { text-decoration: underline; text-decoration-color: var(--accent); text-decoration-thickness: 2px; text-underline-offset: 5px; }
+  .legend { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; perspective: 600px; }
+  .legend .cap { aspect-ratio: 1 / .86; }
+  .legend .cap.flip { animation: flip .32s ease-out both; }
+  .legend .cap.drop { outline: 2px dashed var(--accent); outline-offset: 2px; }
+  @keyframes flip { from { transform: rotateX(70deg); opacity: .2; } to { transform: none; opacity: 1; } }
+  .legend-foot { margin-top: 16px; color: var(--mute); }
+  .lib h3 { font-size: 15px; margin-bottom: 4px; }
+  .lib p { color: var(--mute); font-size: 14px; margin-bottom: 14px; }
+  .chips { display: flex; flex-direction: column; gap: 6px; }
+  .chip { display: flex; align-items: center; gap: 10px; padding: 9px 12px; border: 1px solid var(--line-2); border-radius: 6px; background: #faf8f3; cursor: grab; font-size: 14.5px; user-select: none; touch-action: none; }
+  .chip:hover { border-color: var(--ink-2); }
+  .chip[aria-pressed=true] { border-color: var(--accent); background: #fff; }
+  .chip .mono { margin-left: auto; color: var(--mute); font-size: 11px; }
+  .chip.ghost { position: fixed; pointer-events: none; z-index: 50; box-shadow: 0 12px 24px -10px rgba(0,0,0,.35); transform: rotate(-2deg); }
+  @media (max-width: 960px) { .chips { flex-direction: row; flex-wrap: wrap; } }
+
+  /* Pricing */
+  .price { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); border-top: 2px solid var(--ink); border-bottom: 1px solid var(--line); }
+  .price > div { padding: 30px 36px 34px 0; }
+  .price > div + div { padding-left: 36px; border-left: 1px solid var(--line); }
+  .price .amt { font-size: 56px; font-weight: 800; font-stretch: 110%; letter-spacing: -.03em; line-height: 1; margin: 14px 0 6px; }
+  .price .amt small { font-size: 16px; font-weight: 500; color: var(--mute); letter-spacing: 0; font-stretch: 100%; }
+  .price .sub { color: var(--ink-2); }
+  .price ul { list-style: none; padding: 0; margin: 22px 0 0; display: grid; gap: 8px; font-size: 15.5px; }
+  .price li { padding-left: 22px; position: relative; color: var(--ink-2); }
+  .price li::before { content: ""; position: absolute; left: 2px; top: .62em; width: 10px; height: 2px; background: var(--ink); }
+  .price .soon { display: inline-block; margin-left: 10px; font-family: var(--mono); font-size: 11px; color: var(--accent); vertical-align: middle; letter-spacing: .06em; text-transform: uppercase; }
+  .price .founder { margin-top: 10px; font-family: var(--mono); font-size: 13px; color: var(--ink-2); }
+  .price-note { margin-top: 18px; color: var(--mute); font-size: 14.5px; }
+  @media (max-width: 760px) { .price { grid-template-columns: minmax(0, 1fr); } .price > div + div { padding-left: 0; border-left: 0; border-top: 1px solid var(--line); } }
 
   /* FAQ */
-  .faq { max-width: 780px; margin: 0 auto; display: grid; gap: 10px; }
-  details { background: var(--card); border: 1px solid var(--line); border-radius: 14px; padding: 4px 20px; }
-  details[open] { border-color: var(--line-2); }
-  summary { cursor: pointer; list-style: none; padding: 14px 0; font-weight: 600; display: flex; align-items: center; gap: 12px; }
+  .faq { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2fr); gap: 40px; }
+  @media (max-width: 860px) { .faq { grid-template-columns: minmax(0, 1fr); gap: 20px; } }
+  .faq-list { border-top: 2px solid var(--ink); }
+  details { border-bottom: 1px solid var(--line); }
+  summary { cursor: pointer; list-style: none; padding: 16px 30px 16px 0; font-weight: 650; position: relative; }
   summary::-webkit-details-marker { display: none; }
-  summary::after { content: "+"; margin-left: auto; color: var(--dim); font-size: 20px; font-weight: 400; transition: transform .2s; }
-  details[open] summary::after { transform: rotate(45deg); }
-  details p { margin: 0 0 16px; color: var(--muted); font-size: 15px; }
+  summary::after { content: "+"; position: absolute; right: 2px; top: 13px; font-family: var(--mono); font-size: 18px; color: var(--mute); }
+  details[open] summary::after { content: "−"; }
+  details p { padding: 0 0 18px; color: var(--ink-2); max-width: 40em; font-size: 15.5px; }
+  code { font-family: var(--mono); font-size: .86em; background: var(--paper-2); padding: 1px 5px; border-radius: 3px; overflow-wrap: anywhere; }
 
-  /* Final CTA + footer */
-  .final {
-    text-align: center; border-radius: 28px; padding: 64px 24px; position: relative; overflow: hidden;
-    background: radial-gradient(600px 260px at 50% 0%, rgba(139, 92, 246, .28), transparent 70%), var(--card);
-    border: 1px solid rgba(139, 92, 246, .25);
-  }
-  .final h2 { margin-top: 0; }
-  .final .cta-row { justify-content: center; margin-top: 28px; }
-  footer { padding: 40px 0 56px; color: var(--dim); font-size: 14px; }
-  footer .wrap { display: flex; flex-wrap: wrap; gap: 16px; align-items: center; }
-  footer nav { all: unset; display: flex; gap: 20px; margin-left: auto; }
-  footer a { text-decoration: none; color: var(--muted); }
-  footer a:hover { color: var(--text); }
+  /* Download */
+  .rows { border-top: 2px solid var(--ink); margin-top: clamp(32px, 5vw, 56px); }
+  .row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 5fr) auto; gap: 24px; align-items: center; padding: 24px 0; border-bottom: 1px solid var(--line); }
+  .row h3 { font-size: 24px; font-stretch: 108%; }
+  .row .req { color: var(--mute); margin-top: 4px; }
+  .row ol { margin: 0; padding-left: 20px; color: var(--ink-2); font-size: 15px; display: grid; gap: 4px; }
+  .row.mine h3::after { content: "your system"; margin-left: 10px; font-family: var(--mono); font-size: 11px; font-weight: 400; color: var(--accent); letter-spacing: .04em; vertical-align: middle; }
+  .row .btn { padding: 13px 18px 13px 20px; font-size: 15px; }
+  @media (max-width: 860px) { .row { grid-template-columns: minmax(0, 1fr); gap: 14px; } .row .btn { justify-self: start; } }
+  .src { margin-top: 24px; display: flex; flex-wrap: wrap; gap: 12px 28px; align-items: baseline; color: var(--mute); }
+  .src pre { margin: 0; font-family: var(--mono); font-size: 13px; color: var(--ink-2); background: var(--paper-2); padding: 10px 14px; border-radius: 5px; overflow-x: auto; max-width: 100%; }
+
+  footer { border-top: 1px solid var(--line); padding: 28px 0 40px; color: var(--mute); font-size: 14px; }
+  footer .wrap { display: flex; flex-wrap: wrap; gap: 14px 26px; align-items: center; }
+  footer nav { margin-left: auto; display: flex; gap: 22px; flex-wrap: wrap; }
+  footer a { text-decoration: none; }
+  footer a:hover { color: var(--ink); text-decoration: underline; text-underline-offset: 4px; }
 
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+    *, *::before, *::after { transition-duration: 0s !important; animation: none !important; scroll-behavior: auto !important; }
   }
 </style>
 </head>
 <body>
 
-<nav>
+<header class="nav">
   <div class="wrap">
-    <a class="brand" href="#top" aria-label="NumDeck home">
-      <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-      NumDeck
-    </a>
-    <div class="nav-links">
-      <a href="#features" class="hide-sm">Features</a>
-      <a href="#how" class="hide-sm">How it works</a>
-      <a href="#faq" class="hide-sm">FAQ</a>
-      <a href="https://github.com/Brijesh-09/Numdeck">GitHub</a>
-    </div>
-    <a class="btn btn-primary btn-sm nav-cta" href="#download">Download</a>
-  </div>
-</nav>
-
-<header class="hero" id="top">
-  <div class="glow"></div>
-  <div class="wrap">
-    <div>
-      <span class="eyebrow"><span class="dot"></span>Free and open source · Windows &amp; macOS</span>
-      <h1>Your numeric keypad,<br><span class="grad">now a shortcut deck.</span></h1>
-      <p class="lead">NumDeck turns keys 1–9 on your keypad into apps, actions and multi-step workflows. Press one key to join a meeting, start your dev setup or control your music, from any app.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" id="hero-dl" href="#download">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          <span id="hero-dl-label">Download NumDeck</span>
-        </a>
-        <a class="btn btn-ghost" href="https://github.com/Brijesh-09/Numdeck">
-          <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5a11.5 11.5 0 0 0-3.64 22.41c.58.1.79-.25.79-.56v-2c-3.2.7-3.88-1.37-3.88-1.37-.53-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.24-1.28-5.24-5.68 0-1.26.45-2.28 1.18-3.09-.12-.29-.51-1.46.11-3.04 0 0 .97-.31 3.17 1.18a10.9 10.9 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.62 1.58.23 2.75.11 3.04.74.81 1.18 1.83 1.18 3.09 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14v3.17c0 .31.21.67.8.56A11.5 11.5 0 0 0 12 .5Z"/></svg>
-          View on GitHub
-        </a>
-      </div>
-      <p class="cta-note" id="hero-note">For Windows 10/11 and macOS 11 or later.</p>
-    </div>
-
-    <div class="demo" aria-label="Interactive NumDeck demo">
-      <div class="demo-frame">
-        <div class="deck-head">
-          <span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
-          <span class="title" id="deck-title">Productivity</span>
-          <span class="status" title="Shortcuts on"></span>
-        </div>
-        <div class="grid" id="grid"></div>
-      </div>
-      <div class="toast" id="toast" role="status" aria-live="polite"><span class="ok"></span><span id="toast-text"></span></div>
-      <div class="profiles" id="profiles" role="tablist" aria-label="Profiles"></div>
-      <p class="demo-hint">Try it: press <kbd>1</kbd>–<kbd>9</kbd> on your keyboard or click a key.</p>
-    </div>
+    <a class="mark" href="#top" aria-label="NumDeck home"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>NumDeck</a>
+    <nav class="nav-links" aria-label="Main">
+      <a class="opt" href="#how">How it works</a>
+      <a class="opt" href="#pricing">Pricing</a>
+      <a class="opt" href="https://github.com/Brijesh-09/Numdeck">GitHub</a>
+      <a class="dl" href="#download">Download</a>
+    </nav>
   </div>
 </header>
 
-<section id="features">
-  <div class="wrap">
-    <div class="head">
-      <div class="kicker">Features</div>
-      <h2>Nine keys. Everything you do every day.</h2>
-      <p class="sub">The keypad you rarely use becomes the fastest way to reach your apps, links and routines, without leaving the app you're in.</p>
-    </div>
-    <div class="features">
-      <div class="feature">
-        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg></div>
-        <h3>Keypad shortcuts, system-wide</h3>
-        <p>Keys 1–9 run your shortcuts from any app. Keys you haven't assigned keep working as normal.</p>
-      </div>
-      <div class="feature">
-        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M13 2 3 14h9l-1 8 10-12h-9l1-8z"/></svg></div>
-        <h3>Actions for everything</h3>
-        <p>Open apps, websites and files, type text, send hotkeys, control media, lock the screen or run commands.</p>
-      </div>
-      <div class="feature">
-        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M6 9v3a3 3 0 0 0 3 3h6"/></svg></div>
-        <h3>Multi-step workflows</h3>
-        <p>Chain steps on one key: open Slack and Gmail, wait, then launch your editor. With timeouts and cancel.</p>
-      </div>
-      <div class="feature">
-        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 2 9 5-9 5-9-5 9-5z"/><path d="m3 12 9 5 9-5"/><path d="m3 17 9 5 9-5"/></svg></div>
-        <h3>Profiles</h3>
-        <p>Five ready-made templates, and switch profiles from the app, the menu bar or a hotkey.</p>
-      </div>
-      <div class="feature">
-        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="4" width="20" height="14" rx="2"/><rect x="14" y="8" width="5" height="6" rx="1"/></svg></div>
-        <h3>A deck that floats</h3>
-        <p>A small icon on your screen edge opens a deck of your keys. It floats above your apps and never takes focus.</p>
-      </div>
-      <div class="feature">
-        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="6" width="20" height="12" rx="2"/><path d="M6 10h.01M10 10h.01M14 10h.01M18 10h.01M7 14h10"/></svg></div>
-        <h3>Global hotkeys</h3>
-        <p>Toggle shortcut mode, type numbers for a while, open the deck or turn everything off at once.</p>
-      </div>
-      <div class="feature">
-        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="M12 5v14"/><rect x="3" y="3" width="18" height="18" rx="3"/></svg></div>
-        <h3>Drag-and-drop editor</h3>
-        <p>Drag actions from the library onto keys, and drag keys onto each other to swap them.</p>
-      </div>
-      <div class="feature">
-        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg></div>
-        <h3>Safe by default</h3>
-        <p>Imported commands stay disabled until you approve them. Holding a key runs it once, not over and over.</p>
-      </div>
-      <div class="feature">
-        <div class="ficon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M4 7h16M4 12h16M4 17h10"/></svg></div>
-        <h3>Lives in your tray</h3>
-        <p>Close the window and NumDeck keeps running in the tray or menu bar. It can start at login, too.</p>
-      </div>
-    </div>
-  </div>
-</section>
+<main id="top">
 
-<section id="how" class="alt">
+<!-- Hero -->
+<div class="hero">
   <div class="wrap">
-    <div class="head center">
-      <div class="kicker">How it works</div>
-      <h2>Set up in a minute</h2>
-      <p class="sub">Pick a template, tweak the keys you want, and start pressing.</p>
+    <div>
+      <h1>Nine keys.<br><em>A hundred possibilities.</em></h1>
+      <p class="lede">Turn your numeric keypad into a shortcut deck. Open apps, run workflows and control your desktop without buying another device.</p>
+      <a class="btn" id="hero-dl" href="#download"><span id="hero-dl-t">Download NumDeck</span> <span class="k" aria-hidden="true">↓</span></a>
+      <p class="avail mono">Windows 10/11 and macOS 11+<br><b>Beta.</b> Free while in beta.</p>
     </div>
-    <div class="steps">
-      <div class="step">
-        <h3>Install and pick a profile</h3>
-        <p>Start from Productivity, Developer, Personal, AI Tools or Content Creator, or build your own from scratch.</p>
-      </div>
-      <div class="step">
-        <h3>Assign your keys</h3>
-        <p>Drag actions onto keys 1–9, or combine several steps into one workflow. Test any key from the editor.</p>
-      </div>
-      <div class="step">
-        <h3>Press and go</h3>
-        <p>Turn shortcut mode on (<kbd>Num Lock</kbd> on Windows, <kbd>Clear</kbd> on a Mac keypad) and press a key from anywhere.</p>
-      </div>
-    </div>
-  </div>
-</section>
 
-<section>
-  <div class="wrap split">
-    <div>
-      <div class="kicker">The floating deck</div>
-      <h2>See your keys, without losing focus</h2>
-      <p class="sub">A tiny NumDeck icon waits on the edge of your screen. Click it and your deck opens right there; the icon moves into its header so one click minimises it again.</p>
-      <ul class="checks">
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Any edge, any display.</b> Drag the icon wherever you like and it snaps there.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Out of your way.</b> By default it's see-through, and clicks pass straight through to your work.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Instant feedback.</b> It pops up briefly when you press a key and flashes the one that ran.</span></li>
-        <li><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg><span><b>Make it yours.</b> Size, opacity, position and behaviour are all in Settings.</span></li>
-      </ul>
-    </div>
-    <div>
-      <div class="screen" id="screen">
-        <div class="menubar"><i></i><i></i><i></i></div>
-        <div class="win"></div>
-        <div class="mini-deck">
-          <div class="mh"><span class="logo"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span><span></span><em></em></div>
-          <div class="mg" id="mini-grid"></div>
+    <div class="pad-wrap" data-demo="hero">
+      <div class="pad" id="pad">
+        <div class="lamps">
+          <span class="lamp on" id="lamp-num"><i></i>NUM</span>
+          <span class="lamp"><i></i>CAPS</span>
+          <span class="lamp-profile mono">Productivity</span>
         </div>
-        <span class="logo edge-icon"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+        <div class="keys" id="keys" role="group" aria-label="Numeric keypad"></div>
       </div>
-      <p class="screen-cap">Closed: a small icon on the edge. Open: your deck, right beside your work.</p>
+      <div class="readout" aria-live="polite"><span class="p">›</span><span class="t" id="readout">Press <b>1</b>–<b>9</b>. <span>Num Lock turns shortcuts off.</span></span></div>
+      <p class="hint mono">Works with your keyboard too: <kbd>1</kbd>–<kbd>9</kbd>, <kbd>Num Lock</kbd></p>
+    </div>
+  </div>
+</div>
+
+<!-- How it works -->
+<section id="how">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <div class="label">How it works</div>
+      <h2>One key press, three steps.</h2>
+      <p>NumDeck runs in the background. It catches keypad keys 1–9, looks them up in your active profile and runs what you assigned. Every other key works as usual.</p>
+    </div>
+
+    <div class="trace dim" id="trace">
+      <div class="stage-col"><span class="num">01</span><h3>You press a key</h3><p>On the keypad, in any app. The app you're in keeps focus.</p><div class="val" id="tv1">Numpad 8</div></div>
+      <div class="stage-col"><span class="num">02</span><h3>NumDeck looks it up</h3><p>Each profile maps nine keys. Switch profiles with a hotkey or from the tray.</p><div class="val" id="tv2">Productivity · key 8</div></div>
+      <div class="stage-col"><span class="num">03</span><h3>The action runs</h3><p>A link, an app, a hotkey, a media key, some text, or several of these in a row.</p><div class="val" id="tv3">open mail.google.com</div></div>
+    </div>
+    <div class="trace-foot mono"><span>Unassigned keys type their number as usual.</span><span>Holding a key runs it once.</span></div>
+
+    <figure class="shot">
+      <figcaption>
+        <h3>Set it up by dragging.</h3>
+        <p>Pick an action from the library and drop it on a key. Drag one key onto another to swap them. Click a key to test it.</p>
+      </figcaption>
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>NumDeck · Keypad</span></div><img src="img/app-keypad.jpg" width="2096" height="1486" alt="The NumDeck app: the Productivity profile's nine keys next to the action library" loading="lazy"></div>
+    </figure>
+  </div>
+</section>
+
+<!-- Floating deck -->
+<section class="dark" id="overlay">
+  <div class="wrap sec" data-demo="overlay">
+    <div class="ov">
+      <div>
+        <div class="label">The floating deck</div>
+        <h2 style="margin:14px 0 22px">It lives on the edge of your screen.</h2>
+        <p style="color:#c9c3b8;margin-bottom:28px">A small icon sits on the screen edge. Click it to see your keys. The icon moves into the deck's header; click it there and the deck shrinks back.</p>
+        <ul class="facts">
+          <li><span class="mono">50%</span><span>Half see-through by default, so you can still read what's behind it.</span></li>
+          <li><span class="mono">CLICKS</span><span>Go straight through to your work. It never takes focus.</span></li>
+          <li><span class="mono">KEYPRESS</span><span>The deck pops up for a moment and lights the key that ran.</span></li>
+          <li><span class="mono">EDGE</span><span>Drag the icon to any edge, on any display.</span></li>
+        </ul>
+      </div>
+      <div>
+        <div class="desk closed" id="desk" style="--op:.5">
+          <div class="menu"></div>
+          <div class="w" data-t="Docs" style="left:6%;top:14%;width:46%;height:62%"></div>
+          <div class="w" data-t="Mail" style="left:28%;top:34%;width:36%;height:52%"></div>
+          <div class="deck" id="deck" aria-hidden="true">
+            <div class="dh"><span style="width:18px;flex:none"></span><span class="t">Productivity</span><span class="st"></span></div>
+            <div class="dg" id="dg"></div>
+          </div>
+          <button class="tab" id="tab" aria-label="Open the deck" aria-expanded="false"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></button>
+        </div>
+        <div class="ctrl">
+          <label>Opacity <input type="range" id="op" min="20" max="100" value="50" aria-label="Deck opacity"> <span id="opv">50%</span></label>
+          <span class="seg" role="group" aria-label="Screen edge"><button id="edge-l" aria-pressed="false">Left</button><button id="edge-r" aria-pressed="true">Right</button></span>
+          <span>Press <kbd>1</kbd>–<kbd>9</kbd> to see it pop up</span>
+        </div>
+        <p class="ov-cap">A working model of the deck, laid out like the app. The icon and deck colours are the app's own.</p>
+      </div>
     </div>
   </div>
 </section>
 
-<section class="alt">
-  <div class="wrap">
-    <div class="head center">
-      <div class="kicker">Templates</div>
-      <h2>Start with a profile that fits</h2>
-      <p class="sub">Every template is fully editable. Make as many profiles as you like.</p>
+<!-- Workflow -->
+<section id="workflow">
+  <div class="wrap sec" data-demo="workflow">
+    <div class="wf">
+      <div>
+        <div class="label">Workflows</div>
+        <h2 style="margin:14px 0 18px">Press 7. Your workday opens.</h2>
+        <p class="lede" style="font-size:17px">One key can run several steps in order. This is the <b>Start work</b> key from the Developer template.</p>
+        <div class="wf-run">
+          <button class="cap solo" id="run7" aria-label="Press key 7 to run Start work"><span class="n">7</span><span class="a">Start work</span></button>
+          <span class="mono" id="run-state">Click it, or press 7.</span>
+        </div>
+        <ol class="steps" id="steps"></ol>
+        <p class="wf-note">You can test each step on its own, choose whether to stop or carry on when one fails, and set a timeout. A running workflow can be cancelled.</p>
+      </div>
+      <div class="launch" id="launch" aria-hidden="true">
+        <div class="empty" id="launch-empty">Your desktop</div>
+      </div>
     </div>
-    <div class="templates" id="templates"></div>
+    <figure class="wf-shot">
+      <div class="frame"><div class="bar"><i></i><i></i><i></i><span>NumDeck · Edit key 7</span></div><img src="img/app-workflow.jpg" width="2096" height="1486" alt="The NumDeck key editor showing the Start work workflow: Open Slack, Open Gmail, Wait 2 s, VS Code, Terminal" loading="lazy"></div>
+      <figcaption class="mono">The same workflow in the NumDeck editor (macOS).</figcaption>
+    </figure>
   </div>
 </section>
 
+<!-- Profiles -->
+<section id="profiles">
+  <div class="wrap sec" data-demo="profiles">
+    <div class="sec-head">
+      <div class="label">Profiles</div>
+      <h2>Different nine keys for different work.</h2>
+      <p>NumDeck comes with five profiles to start from. Change any key, or make your own. Try dragging an action from the right onto a key.</p>
+    </div>
+    <div class="pf">
+      <ul class="plist" id="plist" role="tablist" aria-label="Profiles"></ul>
+      <div>
+        <div class="legend" id="legend"></div>
+        <p class="legend-foot mono" id="legend-foot">Drag an action onto a key.</p>
+      </div>
+      <div class="lib">
+        <h3>Action library</h3>
+        <p>A few of the built-in actions.</p>
+        <div class="chips" id="chips"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing">
+  <div class="wrap sec">
+    <div class="sec-head">
+      <div class="label">Pricing</div>
+      <h2>Free now. One price later.</h2>
+      <p>Everything on this page is free. A paid Pro version is planned. It will be a one-time purchase, not a subscription.</p>
+    </div>
+    <div class="price">
+      <div>
+        <h3>Free</h3>
+        <div class="amt">$0</div>
+        <p class="sub">Everything NumDeck does today.</p>
+        <ul>
+          <li>Keys 1–9 as shortcuts, in any app</li>
+          <li>Multi-step workflows</li>
+          <li>Unlimited profiles, five templates</li>
+          <li>The floating deck</li>
+          <li>Global hotkeys, tray and menu bar</li>
+        </ul>
+      </div>
+      <div>
+        <h3>Pro <span class="soon">Coming soon</span></h3>
+        <div class="amt">$19.99 <small>one-time, planned</small></div>
+        <p class="sub">Extra features on top of Free. Details when they're ready.</p>
+        <p class="founder">Founder price: $9.99 (planned)</p>
+      </div>
+    </div>
+    <p class="price-note">There's nothing to buy yet. Everything above stays free during the beta.</p>
+  </div>
+</section>
+
+<!-- FAQ -->
+<section id="faq">
+  <div class="wrap sec faq">
+    <div>
+      <div class="label">FAQ</div>
+      <h2 style="margin-top:14px">Questions.</h2>
+    </div>
+    <div class="faq-list">
+      <details>
+        <summary>Can I still type numbers?</summary>
+        <p>Yes. Press <kbd>Num Lock</kbd> on Windows or <kbd>Clear</kbd> on a Mac keypad to switch shortcuts off, or use the "type numbers temporarily" hotkey. Keys you haven't assigned always type their number.</p>
+      </details>
+      <details>
+        <summary>I don't have a numeric keypad.</summary>
+        <p>You can set NumDeck to use a modifier with the number row instead, in Settings.</p>
+      </details>
+      <details>
+        <summary>Why does macOS ask for Accessibility access?</summary>
+        <p>macOS only lets an app see keypad presses outside its own window, and send keystrokes, after you allow it in Privacy &amp; Security → Accessibility. Opening apps and links works without it.</p>
+      </details>
+      <details>
+        <summary>Windows says the app isn't recognised.</summary>
+        <p>NumDeck isn't code-signed yet, so SmartScreen warns about it. Choose "More info", then "Run anyway". The source is on GitHub if you'd rather build it yourself.</p>
+      </details>
+      <details>
+        <summary>Where are my settings kept?</summary>
+        <p>On your computer, in <code>%LOCALAPPDATA%\NumDeck</code> on Windows and <code>~/Library/Application Support/NumDeck</code> on macOS. There's no account. Profiles can be exported and imported.</p>
+      </details>
+    </div>
+  </div>
+</section>
+
+<!-- Download -->
 <section id="download">
-  <div class="wrap">
-    <div class="head center">
-      <div class="kicker">Download</div>
-      <h2>Get NumDeck</h2>
-      <p class="sub">Free, open source, and runs entirely on your computer.</p>
-    </div>
-    <div class="dl">
-      <div class="dl-card" id="card-win">
-        <div class="dl-top">
-          <div class="os-icon"><svg viewBox="0 0 24 24" fill="#60a5fa"><path d="M3 5.1 10.4 4v7.2H3V5.1Zm0 13.8 7.4 1.1v-7.1H3v6Zm8.3 1.2L21 21.5v-8.6h-9.7v7.2Zm0-16.2v7.3H21V2.5l-9.7 1.4Z"/></svg></div>
-          <div>
-            <h3>Windows</h3>
-            <div class="meta">Windows 10 (1809+) or 11 · 64-bit</div>
-          </div>
-          <span class="badge you">Your system</span>
-        </div>
+  <div class="wrap sec">
+    <div class="label">Download</div>
+    <h2 style="margin-top:14px">Give your keypad a job.</h2>
+    <div class="rows">
+      <div class="row" id="row-win">
+        <div><h3>Windows</h3><p class="req mono">10 (1809+) or 11, 64-bit</p></div>
         <ol>
-          <li>Download <b>NumDeck.exe</b>. No installer needed.</li>
-          <li>Run it. If SmartScreen appears, choose <b>More info → Run anyway</b> (the app isn't code-signed yet).</li>
-          <li>Press <kbd>Num Lock</kbd> to turn shortcut mode on, then press a key.</li>
+          <li>Download and run <b>NumDeck.exe</b>. No installer.</li>
+          <li>If SmartScreen appears: More info → Run anyway.</li>
+          <li>Needs WebView2, which Windows 11 and most Windows 10 PCs already have.</li>
         </ol>
-        <a class="btn btn-primary" href="https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck.exe">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          Download for Windows
-        </a>
-        <p class="req">Needs the Microsoft WebView2 runtime (included with Windows 11 and most Windows 10 PCs). <span class="badge preview">Preview</span></p>
+        <a class="btn" href="https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck.exe">NumDeck.exe <span class="k">↓</span></a>
       </div>
-
-      <div class="dl-card" id="card-mac">
-        <div class="dl-top">
-          <div class="os-icon"><svg viewBox="0 0 24 24" fill="#e5e7eb"><path d="M16.37 12.9c-.02-2.33 1.9-3.45 1.99-3.5-1.09-1.59-2.78-1.8-3.38-1.83-1.44-.15-2.81.85-3.54.85-.73 0-1.86-.83-3.06-.81-1.57.02-3.02.92-3.83 2.33-1.64 2.84-.42 7.04 1.18 9.34.78 1.13 1.71 2.4 2.93 2.35 1.18-.05 1.62-.76 3.04-.76s1.82.76 3.06.74c1.27-.02 2.07-1.15 2.84-2.28.9-1.31 1.27-2.58 1.29-2.65-.03-.01-2.48-.95-2.5-3.78ZM14.03 6.04c.65-.79 1.09-1.88.97-2.97-.94.04-2.07.62-2.74 1.41-.6.7-1.13 1.81-.99 2.88 1.05.08 2.11-.53 2.76-1.32Z"/></svg></div>
-          <div>
-            <h3>macOS</h3>
-            <div class="meta">macOS 11 Big Sur or later</div>
-          </div>
-          <span class="badge you">Your system</span>
-        </div>
+      <div class="row" id="row-mac">
+        <div><h3>macOS</h3><p class="req mono">11 Big Sur or later · Apple silicon and Intel</p></div>
         <ol>
-          <li>Download <b>NumDeck-macOS.zip</b> and move <b>NumDeck.app</b> to Applications.</li>
-          <li>First launch: right-click the app and choose <b>Open</b> (it isn't notarised yet).</li>
-          <li>Allow NumDeck under <b>System Settings → Privacy &amp; Security → Accessibility</b> so it can read the keypad.</li>
+          <li>Unzip and move <b>NumDeck.app</b> to Applications.</li>
+          <li>First launch: right-click the app → Open.</li>
+          <li>Allow it in Privacy &amp; Security → Accessibility.</li>
         </ol>
-        <a class="btn btn-primary" href="https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck-macOS.zip">
-          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="m7 10 5 5 5-5"/><path d="M5 21h14"/></svg>
-          Download for macOS
-        </a>
-        <p class="req">No keypad? Use a modifier plus the number row instead (set it up in Settings).</p>
+        <a class="btn" href="https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck-macOS.zip">NumDeck-macOS.zip <span class="k">↓</span></a>
       </div>
     </div>
-
-    <div class="note">
-      <b>Build from source.</b> NumDeck is built with Go and Wails. With Go, Node.js and the Wails CLI installed:
-      <pre><code>git clone https://github.com/Brijesh-09/Numdeck.git
-cd Numdeck
-wails build</code></pre>
-    </div>
-    <p class="req" style="text-align:center;margin-top:18px">All versions and release notes: <a href="https://github.com/Brijesh-09/Numdeck/releases">github.com/Brijesh-09/Numdeck/releases</a></p>
-  </div>
-</section>
-
-<section id="faq" class="alt">
-  <div class="wrap">
-    <div class="head center">
-      <div class="kicker">FAQ</div>
-      <h2>Questions</h2>
-    </div>
-    <div class="faq">
-      <details>
-        <summary>Will I lose my keypad for typing numbers?</summary>
-        <p>No. Turn shortcut mode off with <kbd>Num Lock</kbd> on Windows or the keypad's <kbd>Clear</kbd> key on a Mac, or use the "type numbers temporarily" hotkey for a short while. Keys you haven't assigned always keep their normal behaviour.</p>
-      </details>
-      <details>
-        <summary>Why does macOS ask for Accessibility permission?</summary>
-        <p>macOS only lets an app read keypad presses system-wide, and send keystrokes for actions like "type text" or hotkeys, after you allow it under Privacy &amp; Security → Accessibility. Opening apps, links and the menu bar work without it.</p>
-      </details>
-      <details>
-        <summary>Why does Windows show a SmartScreen warning?</summary>
-        <p>The app isn't code-signed yet, so Windows doesn't recognise it. Choose "More info" and then "Run anyway". You can also build it yourself from the source on GitHub.</p>
-      </details>
-      <details>
-        <summary>Where are my profiles and settings stored?</summary>
-        <p>In a local file on your computer: <code>%LOCALAPPDATA%\NumDeck</code> on Windows and <code>~/Library/Application Support/NumDeck</code> on macOS. You can export and import profiles from Settings.</p>
-      </details>
-      <details>
-        <summary>Does the floating deck get in the way?</summary>
-        <p>No. It never takes focus, it's see-through by default, and clicks pass straight through it. Close the deck and only a small icon stays on the edge of your screen, and only while the NumDeck window is closed.</p>
-      </details>
-      <details>
-        <summary>Is NumDeck free?</summary>
-        <p>Yes. NumDeck is free and its source code is on GitHub.</p>
-      </details>
+    <div class="src mono">
+      <span>Or build it from source (Go, Node.js, Wails):</span>
+      <pre>git clone https://github.com/Brijesh-09/Numdeck.git &amp;&amp; cd Numdeck &amp;&amp; wails build</pre>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="final">
-      <h2>Give your keypad a job.</h2>
-      <p class="sub" style="margin:0 auto">Download NumDeck and turn nine keys into your fastest shortcuts.</p>
-      <div class="cta-row">
-        <a class="btn btn-primary" href="#download">Download NumDeck</a>
-        <a class="btn btn-ghost" href="https://github.com/Brijesh-09/Numdeck">Star on GitHub</a>
-      </div>
-    </div>
-  </div>
-</section>
+</main>
 
 <footer>
   <div class="wrap">
-    <a class="brand" href="#top"><span class="logo" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>NumDeck</a>
-    <nav>
-      <a href="#features">Features</a>
-      <a href="#download">Download</a>
-      <a href="https://github.com/Brijesh-09/Numdeck">GitHub</a>
-      <a href="https://github.com/Brijesh-09/Numdeck/issues">Report an issue</a>
+    <a class="mark" href="#top" style="font-size:15px"><span class="glyph" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>NumDeck</a>
+    <span>Made by an independent developer.</span>
+    <nav aria-label="Footer">
+      <a href="https://github.com/Brijesh-09/Numdeck">Source</a>
+      <a href="https://github.com/Brijesh-09/Numdeck/releases">Releases</a>
+      <a href="https://github.com/Brijesh-09/Numdeck/issues">Report a bug</a>
     </nav>
   </div>
 </footer>
 
 <script>
 (() => {
-  // Lucide-style icon paths (24×24, stroke).
-  const I = {
-    video: '<path d="m22 8-6 4 6 4V8Z"/><rect x="2" y="6" width="14" height="12" rx="2"/>',
-    mail: '<rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/>',
-    cal: '<rect x="3" y="4" width="18" height="18" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/>',
-    chat: '<path d="M21 11.5a8.4 8.4 0 0 1-9 8.4 8.6 8.6 0 0 1-3.8-.9L3 21l1.9-5.2A8.4 8.4 0 1 1 21 11.5Z"/>',
-    users: '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.9M16 3.1a4 4 0 0 1 0 7.8"/>',
-    note: '<rect x="4" y="3" width="16" height="18" rx="2"/><path d="M8 8h8M8 12h8M8 16h5"/>',
-    drive: '<path d="M22 12H2"/><path d="M5.5 5h13L22 12v6a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2v-6l3.5-7Z"/><path d="M6 16h.01M10 16h.01"/>',
-    folder: '<path d="M4 20h16a2 2 0 0 0 2-2V8a2 2 0 0 0-2-2h-7.9a2 2 0 0 1-1.7-.9l-.8-1.2A2 2 0 0 0 7.9 3H4a2 2 0 0 0-2 2v13a2 2 0 0 0 2 2Z"/>',
-    calc: '<rect x="4" y="2" width="16" height="20" rx="2"/><path d="M8 6h8M8 11h.01M12 11h.01M16 11h.01M8 15h.01M12 15h.01M16 15h.01M8 19h.01M12 19h4"/>',
-    rocket: '<path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2.1-.1-2.9a2.2 2.2 0 0 0-2.9-.1Z"/><path d="m12 15-3-3a22 22 0 0 1 2-3.9A12.9 12.9 0 0 1 22 2c0 2.7-.8 7.5-6 11a22.4 22.4 0 0 1-4 2Z"/><path d="M9 12H4s.6-3 2-4c1.6-1.1 5 0 5 0M12 15v5s3-.6 4-2c1.1-1.6 0-5 0-5"/>',
-    code: '<path d="m16 18 6-6-6-6M8 6l-6 6 6 6"/>',
-    term: '<path d="m4 17 6-6-6-6M12 19h8"/>',
-    git: '<circle cx="18" cy="18" r="3"/><circle cx="6" cy="6" r="3"/><path d="M13 6h3a2 2 0 0 1 2 2v7M6 9v12"/>',
-    box: '<path d="M21 8 12 3 3 8v8l9 5 9-5V8Z"/><path d="m3 8 9 5 9-5M12 13v8"/>',
-    activity: '<path d="M22 12h-4l-3 9L9 3l-3 9H2"/>',
-    spark: '<path d="M12 3v3M12 18v3M3 12h3M18 12h3M5.6 5.6l2.1 2.1M16.3 16.3l2.1 2.1M5.6 18.4l2.1-2.1M16.3 7.7l2.1-2.1"/>',
-    bot: '<rect x="3" y="8" width="18" height="12" rx="2"/><path d="M12 8V4M8 14h.01M16 14h.01"/>',
-    lock: '<rect x="4" y="11" width="16" height="10" rx="2"/><path d="M8 11V7a4 4 0 0 1 8 0v4"/>',
-    play: '<polygon points="6 4 20 12 6 20 6 4"/>',
-    music: '<path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>',
-    tv: '<rect x="2" y="7" width="20" height="14" rx="2"/><path d="m17 2-5 5-5-5"/>',
-    prev: '<polygon points="19 20 9 12 19 4 19 20"/><path d="M5 19V5"/>',
-    pause: '<rect x="6" y="4" width="4" height="16" rx="1"/><rect x="14" y="4" width="4" height="16" rx="1"/>',
-    next: '<polygon points="5 4 15 12 5 20 5 4"/><path d="M19 5v14"/>',
-    voldown: '<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 12h6"/>',
-    mute: '<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="m22 9-6 6M16 9l6 6"/>',
-    volup: '<path d="M11 5 6 9H2v6h4l5 4V5Z"/><path d="M15.5 12h6M18.5 9v6"/>',
-    search: '<circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/>',
-    mic: '<rect x="9" y="2" width="6" height="12" rx="3"/><path d="M19 10v1a7 7 0 0 1-14 0v-1M12 18v4"/>',
-    wand: '<path d="m15 4 5 5L9 20H4v-5L15 4Z"/>',
-    copy: '<rect x="8" y="8" width="14" height="14" rx="2"/><path d="M4 16a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2"/>',
-    type: '<path d="M4 7V4h16v3M9 20h6M12 4v16"/>',
-    camera: '<path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3Z"/><circle cx="12" cy="13" r="3"/>',
-    scissors: '<circle cx="6" cy="6" r="3"/><circle cx="6" cy="18" r="3"/><path d="M20 4 8.1 15.9M14.5 14.5 20 20M8.1 8.1 12 12"/>',
-    rec: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="4" fill="currentColor"/>',
-    clip: '<rect x="8" y="2" width="8" height="4" rx="1"/><path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2"/>',
-    monitor: '<rect x="2" y="3" width="20" height="14" rx="2"/><path d="M8 21h8M12 17v4"/>',
-  };
-  // The five built-in templates: [name, icon, colour] for keys 7 8 9 / 4 5 6 / 1 2 3.
-  const P = {
-    Productivity: {
-      desc: 'Meetings, mail, calendar and team chat.',
-      keys: [['New Google Meet','video','#22c55e'],['Compose Gmail','mail','#ef4444'],['Google Calendar','cal','#3b82f6'],
-             ['Slack','chat','#a78bfa'],['Microsoft Teams','users','#6366f1'],['Notion','note','#a1a1aa'],
-             ['Google Drive','drive','#f59e0b'],['Files','folder','#f59e0b'],['Calculator','calc','#a1a1aa']]
-    },
-    Developer: {
-      desc: 'Editor, terminals, GitHub and a Start Work workflow.',
-      keys: [['Start work','rocket','#22c55e'],['VS Code','code','#3b82f6'],['Terminal','term','#a1a1aa'],
-             ['GitHub','git','#e5e7eb'],['Docker','box','#38bdf8'],['Task Manager','activity','#f59e0b'],
-             ['ChatGPT','spark','#10b981'],['Claude','bot','#f97316'],['Lock screen','lock','#ef4444']]
-    },
-    Personal: {
-      desc: 'Music, video and volume controls.',
-      keys: [['YouTube','play','#ef4444'],['Spotify','music','#22c55e'],['Netflix','tv','#dc2626'],
-             ['Previous','prev','#a78bfa'],['Play / Pause','pause','#a78bfa'],['Next','next','#a78bfa'],
-             ['Volume down','voldown','#38bdf8'],['Mute','mute','#38bdf8'],['Volume up','volup','#38bdf8']]
-    },
-    'AI Tools': {
-      desc: 'Assistants, prompts and voice input.',
-      keys: [['ChatGPT','spark','#10b981'],['Claude','bot','#f97316'],['Gemini','spark','#60a5fa'],
-             ['Perplexity','search','#2dd4bf'],['Copilot','bot','#818cf8'],['AI voice','mic','#ec4899'],
-             ['Insert prompt','type','#a78bfa'],['Copy prompt','copy','#a78bfa'],['Voice typing','mic','#f59e0b']]
-    },
-    'Content Creator': {
-      desc: 'Capture, recording and mic control.',
-      keys: [['Screenshot','camera','#94a3b8'],['Snip area','scissors','#ec4899'],['Record screen','rec','#ef4444'],
-             ['Record app','rec','#f97316'],['Mic','mic','#22c55e'],['Clipboard','clip','#a78bfa'],
-             ['Play / Pause','pause','#a78bfa'],['YouTube','play','#ef4444'],['Show desktop','monitor','#94a3b8']]
-    },
-  };
-  const ORDER = [7, 8, 9, 4, 5, 6, 1, 2, 3];
-  const svg = (k, color) => `<svg viewBox="0 0 24 24" fill="none" stroke="${color}" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">${I[k]}</svg>`;
-
-  // Interactive deck.
-  const grid = document.getElementById('grid');
-  const title = document.getElementById('deck-title');
-  const toast = document.getElementById('toast');
-  const toastText = document.getElementById('toast-text');
-  const tabs = document.getElementById('profiles');
-  let current = 'Productivity', toastTimer;
-
-  function render() {
-    const p = P[current];
-    title.textContent = current;
-    grid.innerHTML = ORDER.map((n, i) => {
-      const [name, icon, color] = p.keys[i];
-      return `<button class="key" data-key="${n}" style="--accent:${color}" aria-label="Key ${n}: ${name}">
-        <span class="num">${n}</span>${svg(icon, color)}<span class="name">${name}</span></button>`;
-    }).join('');
-    tabs.querySelectorAll('.chip').forEach(c => c.classList.toggle('on', c.dataset.p === current));
-  }
-  function press(n) {
-    const el = grid.querySelector(`[data-key="${n}"]`);
-    if (!el) return;
-    el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
-    setTimeout(() => el.classList.remove('hit'), 420);
-    toastText.textContent = `Key ${n} → ${P[current].keys[ORDER.indexOf(n)][0]}`;
-    toast.classList.add('show');
-    clearTimeout(toastTimer);
-    toastTimer = setTimeout(() => toast.classList.remove('show'), 1400);
-  }
-  tabs.innerHTML = Object.keys(P).map(n => `<button class="chip" role="tab" data-p="${n}">${n}</button>`).join('');
-  tabs.addEventListener('click', e => { const b = e.target.closest('.chip'); if (b) { current = b.dataset.p; render(); } });
-  grid.addEventListener('click', e => { const b = e.target.closest('.key'); if (b) press(+b.dataset.key); });
-  document.addEventListener('keydown', e => {
-    if (e.target.closest('input, textarea, [contenteditable]') || e.metaKey || e.ctrlKey || e.altKey) return;
-    const n = /^Numpad([1-9])$/.exec(e.code)?.[1] ?? (/^[1-9]$/.test(e.key) ? e.key : null);
-    if (n) press(+n);
-  });
-  render();
-
-  // Templates section.
-  document.getElementById('templates').innerHTML = Object.entries(P).map(([name, p]) =>
-    `<div class="tpl"><h3>${name}</h3><p>${p.desc}</p><div class="mini">${p.keys.map(k => `<span title="${k[0]}">${k[0]}</span>`).join('')}</div></div>`
-  ).join('');
-
-  // Floating-deck showcase: alternate between closed (edge icon) and open,
-  // flashing a key while open.
-  const mini = document.getElementById('mini-grid');
-  const cols = ['#22c55e','#ef4444','#3b82f6','#a78bfa','#6366f1','#a1a1aa','#f59e0b','#f59e0b','#a1a1aa'];
-  mini.innerHTML = cols.map(c => `<b style="--c:${c}"></b>`).join('');
-  const screen = document.getElementById('screen');
+  const $ = (s, r = document) => r.querySelector(s);
   const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce) {
-    let step = 0;
-    setInterval(() => {
-      step = (step + 1) % 6;
-      screen.classList.toggle('closed', step === 0 || step === 1);
-      if (step >= 3) {
-        const cells = mini.children, i = Math.floor(Math.random() * 9);
-        cells[i].classList.add('flash');
-        setTimeout(() => cells[i].classList.remove('flash'), 500);
-      }
-    }, 1100);
-  }
+  const ORDER = [7, 8, 9, 4, 5, 6, 1, 2, 3];
 
-  // Highlight the download for the visitor's system.
+  // The five built-in templates, with the names the app ships.
+  // Each key: [label, what it does, the colour the app's deck uses].
+  const P = {
+    Productivity: { d: 'Meetings, mail, calendar, team chat.', k: {
+      7: ['New Google Meet', 'open meet.google.com/new', '#22c55e'], 8: ['Compose Gmail', 'open a new Gmail message', '#ef4444'], 9: ['Google Calendar', 'open calendar.google.com', '#3b82f6'],
+      4: ['Slack', 'open the Slack app', '#8b5cf6'], 5: ['Microsoft Teams', 'open the Teams app', '#6366f1'], 6: ['Notion', 'open Notion', '#a1a1aa'],
+      1: ['Google Drive', 'open drive.google.com', '#f59e0b'], 2: ['Files', 'open File Explorer or Finder', '#f59e0b'], 3: ['Calculator', 'launch Calculator', '#a1a1aa'] } },
+    Developer: { d: 'Editor, terminal, GitHub, Start work.', k: {
+      7: ['Start work', 'workflow, 5 steps', '#22c55e'], 8: ['VS Code', 'launch VS Code', '#3b82f6'], 9: ['Terminal', 'launch the terminal', '#a1a1aa'],
+      4: ['GitHub', 'open github.com', '#d4d4d8'], 5: ['Docker', 'launch Docker Desktop', '#38bdf8'], 6: ['Task Manager', 'open Task Manager or Activity Monitor', '#f59e0b'],
+      1: ['ChatGPT', 'open ChatGPT', '#10b981'], 2: ['Claude', 'open Claude', '#f97316'], 3: ['Lock screen', 'lock the computer', '#ef4444'] } },
+    Personal: { d: 'Music, video, volume.', k: {
+      7: ['YouTube', 'open youtube.com', '#ef4444'], 8: ['Spotify', 'open Spotify', '#22c55e'], 9: ['Netflix', 'open netflix.com', '#dc2626'],
+      4: ['Previous', 'media key: previous track', '#a78bfa'], 5: ['Play / Pause', 'media key: play/pause', '#a78bfa'], 6: ['Next', 'media key: next track', '#a78bfa'],
+      1: ['Volume down', 'media key: volume down', '#38bdf8'], 2: ['Mute', 'media key: mute', '#38bdf8'], 3: ['Volume up', 'media key: volume up', '#38bdf8'] } },
+    'AI Tools': { d: 'Assistants, prompts, voice input.', k: {
+      7: ['ChatGPT', 'open ChatGPT', '#10b981'], 8: ['Claude', 'open Claude', '#f97316'], 9: ['Gemini', 'open Gemini', '#60a5fa'],
+      4: ['Perplexity', 'open Perplexity', '#2dd4bf'], 5: ['Copilot', 'open Copilot', '#818cf8'], 6: ['AI voice', 'start voice mode', '#ec4899'],
+      1: ['Insert prompt', 'type a saved prompt', '#a78bfa'], 2: ['Copy prompt', 'copy a saved prompt', '#a78bfa'], 3: ['Voice typing', 'start dictation', '#f59e0b'] } },
+    'Content Creator': { d: 'Capture, recording, mic.', k: {
+      7: ['Screenshot', 'take a screenshot', '#94a3b8'], 8: ['Snip area', 'snip part of the screen', '#ec4899'], 9: ['Record screen', 'record the screen', '#ef4444'],
+      4: ['Record app', 'record with Game Bar', '#f97316'], 5: ['Mic', 'toggle the microphone', '#22c55e'], 6: ['Clipboard', 'open clipboard history', '#a78bfa'],
+      1: ['Play / Pause', 'media key: play/pause', '#a78bfa'], 2: ['YouTube', 'open youtube.com', '#ef4444'], 3: ['Show desktop', 'show the desktop', '#94a3b8'] } },
+  };
+  const names = Object.keys(P);
+  const hero = P.Productivity.k;
+
+  // Which demo crosses the middle of the screen, so keyboard presses go to the one being looked at.
+  const visible = new Set();
+  const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting ? visible.add(e.target.dataset.demo) : visible.delete(e.target.dataset.demo)), { rootMargin: '-35% 0px -35% 0px' });
+  document.querySelectorAll('[data-demo]').forEach(el => io.observe(el));
+  const tap = el => { if (!el) return; el.classList.add('down'); setTimeout(() => el.classList.remove('down'), 140); };
+
+  /* Hero keypad */
+  const keys = $('#keys'), readout = $('#readout'), pad = $('#pad'), lamp = $('#lamp-num');
+  let shortcuts = true, typed = '';
+  const layout = [
+    ['numlock', 'Num', 'lock'], ['sym', '/'], ['sym', '*'], ['sym', '−'],
+    7, 8, 9, ['tall', '+'],
+    4, 5, 6,
+    1, 2, 3, ['enter', 'Enter'],
+    ['wide', '0'], ['sym', '.'],
+  ];
+  keys.innerHTML = layout.map(k => {
+    if (typeof k === 'number') return `<button class="cap digit" data-k="${k}" aria-label="Key ${k}: ${hero[k][0]}"><span class="n">${k}</span><span class="a">${hero[k][0]}</span></button>`;
+    const [kind, sym, sub] = k;
+    const cls = { numlock: 'sym', tall: 'sym tall', enter: 'sym tall enter', wide: 'sym wide', sym: 'sym' }[kind];
+    const attrs = kind === 'numlock' ? 'id="numlock" aria-pressed="true" aria-label="Num Lock"' : `tabindex="-1" aria-hidden="true"`;
+    return `<button class="cap ${cls}" ${attrs}><span class="n">${sym}</span>${sub ? `<span class="s">${sub}</span>` : kind === 'enter' ? '<span class="s">↵</span>' : ''}</button>`;
+  }).join('');
+  function heroPress(n) {
+    const el = keys.querySelector(`[data-k="${n}"]`);
+    tap(el);
+    if (!shortcuts) { typed = (typed + n).slice(-14); readout.innerHTML = `typed <b>${typed}</b> <span>shortcuts are off</span>`; return; }
+    readout.innerHTML = `<b>${n}</b> ${hero[n][0]} <span>→ ${hero[n][1]}</span>`;
+    keys.querySelectorAll('.hot').forEach(k => k.classList.remove('hot'));
+    el.classList.add('hot');
+  }
+  function toggleNum() {
+    shortcuts = !shortcuts; typed = '';
+    tap($('#numlock'));
+    $('#numlock').setAttribute('aria-pressed', shortcuts);
+    lamp.classList.toggle('on', shortcuts);
+    pad.classList.toggle('off', !shortcuts);
+    keys.querySelectorAll('.hot').forEach(k => k.classList.remove('hot'));
+    readout.innerHTML = shortcuts ? 'Shortcuts <b>on</b>. <span>Keys 1–9 run your actions.</span>' : 'Shortcuts <b>off</b>. <span>The keypad types numbers.</span>';
+  }
+  keys.addEventListener('click', e => {
+    const b = e.target.closest('.cap'); if (!b) return;
+    if (b.id === 'numlock') toggleNum(); else if (b.dataset.k) heroPress(+b.dataset.k); else tap(b);
+  });
+
+  /* How it works: trace */
+  const trace = $('#trace'), cols = trace.querySelectorAll('.stage-col');
+  const examples = [
+    ['Numpad 8', 'Productivity · key 8', 'open mail.google.com'],
+    ['Numpad 5', 'Personal · key 5', 'media key: play/pause'],
+    ['Numpad 7', 'Developer · key 7', 'workflow, 5 steps'],
+    ['Numpad 3', 'Developer · key 3', 'lock the computer'],
+  ];
+  let ex = 0, step = 0;
+  function traceTick() {
+    if (step === 0) examples[ex].forEach((v, i) => $('#tv' + (i + 1)).textContent = v);
+    cols.forEach((c, i) => c.classList.toggle('lit', i === step));
+    step = (step + 1) % 4;
+    if (step === 0) ex = (ex + 1) % examples.length;
+  }
+  if (reduce) trace.classList.remove('dim'); else setInterval(traceTick, 900);
+
+  /* Floating deck */
+  const desk = $('#desk'), deck = $('#deck'), tab = $('#tab'), dg = $('#dg');
+  dg.innerHTML = ORDER.map(n => `<div class="dc" data-k="${n}" style="--c:${hero[n][2]}"><b>${n}</b><i></i><span>${hero[n][0]}</span></div>`).join('');
+  let edge = 'right', open = false, popT;
+  function place() {
+    deck.classList.toggle('left', edge === 'left');
+    deck.style.left = edge === 'left' ? '1.6%' : 'auto';
+    deck.style.right = edge === 'right' ? '1.6%' : 'auto';
+    if (open) {
+      // In the app the icon moves into the deck's header and acts as a minimise button.
+      // Layout offsets ignore the deck's open/close scale animation.
+      const h = deck.querySelector('.dh');
+      tab.style.top = (deck.offsetTop - deck.offsetHeight / 2 + h.offsetTop + (h.offsetHeight - 18) / 2) + 'px';
+      tab.style.left = (deck.offsetLeft + h.offsetLeft + 6) + 'px'; tab.style.right = 'auto';
+    } else {
+      tab.style.top = '50%';
+      tab.style.left = edge === 'left' ? '6px' : 'auto';
+      tab.style.right = edge === 'right' ? '6px' : 'auto';
+    }
+  }
+  function setOpen(v) {
+    open = v; clearTimeout(popT);
+    desk.classList.toggle('open', v); desk.classList.toggle('closed', !v);
+    tab.setAttribute('aria-expanded', v); tab.setAttribute('aria-label', v ? 'Minimise the deck' : 'Open the deck');
+    place();
+  }
+  tab.addEventListener('click', () => setOpen(!open));
+  function deckFlash(n) {
+    if (!open) {
+      desk.classList.remove('closed'); clearTimeout(popT);
+      popT = setTimeout(() => { if (!open) desk.classList.add('closed'); }, 1400);
+    }
+    const c = dg.querySelector(`[data-k="${n}"]`); c.classList.add('flash'); setTimeout(() => c.classList.remove('flash'), 520);
+  }
+  $('#op').addEventListener('input', e => { desk.style.setProperty('--op', e.target.value / 100); $('#opv').textContent = e.target.value + '%'; });
+  [['#edge-l', 'left'], ['#edge-r', 'right']].forEach(([s, v]) => $(s).addEventListener('click', () => {
+    edge = v; $('#edge-l').setAttribute('aria-pressed', v === 'left'); $('#edge-r').setAttribute('aria-pressed', v === 'right'); place();
+  }));
+  addEventListener('resize', place);
+  place();
+
+  /* Workflow run: the real Start work steps */
+  const STEPS = [
+    { name: 'Open Slack', d: 'Open URL · slack://open', at: 0, win: ['Slack', '#8b5cf6', 4, 8, 44, 46] },
+    { name: 'Open Gmail', d: 'Open URL · mail.google.com', at: 120, win: ['Gmail', '#ef4444', 30, 14, 44, 44] },
+    { name: 'Wait 2 s', d: 'Wait', at: 240, wait: 2000 },
+    { name: 'VS Code', d: 'Launch application', at: 2260, win: ['VS Code', '#3b82f6', 12, 38, 56, 52, 1] },
+    { name: 'Terminal', d: 'Launch application', at: 2420, win: ['Terminal', '#a1a1aa', 54, 52, 40, 38, 1] },
+  ];
+  const stepsEl = $('#steps'), launch = $('#launch');
+  stepsEl.innerHTML = STEPS.map((s, i) => `<li><span class="i">${i + 1}</span><span>${s.name}<br><span class="d">${s.d}</span></span><span class="ts"></span><span class="s"></span>${s.wait ? '<span class="bar"><i></i></span>' : ''}</li>`).join('');
+  const widths = [88, 62, 74, 50, 80];
+  STEPS.forEach(s => {
+    if (!s.win) return;
+    const [t, c, l, top, w, h, darkW] = s.win;
+    const el = document.createElement('div');
+    el.className = 'lw' + (darkW ? ' dark-w' : '');
+    el.style.cssText = `left:${l}%;top:${top}%;width:${w}%;height:${h}%;--c:${c}`;
+    el.innerHTML = `<header><i></i>${t}</header><div class="body">${widths.map(x => `<span style="width:${x}%"></span>`).join('')}</div>`;
+    s.el = el; launch.appendChild(el);
+  });
+  let running = false, timers = [];
+  function runWorkflow() {
+    if (running) return;
+    running = true; timers.forEach(clearTimeout); timers = [];
+    tap($('#run7'));
+    const rows = [...stepsEl.children];
+    rows.forEach(r => { r.className = ''; r.querySelector('.ts').textContent = ''; const b = r.querySelector('.bar i'); if (b) { b.style.transition = 'none'; b.style.width = '0'; } });
+    STEPS.forEach(s => s.el && s.el.classList.remove('in'));
+    $('#launch-empty').style.opacity = 1;
+    $('#run-state').textContent = 'Running…';
+    const k = reduce ? 0 : 1;
+    STEPS.forEach((s, i) => {
+      timers.push(setTimeout(() => {
+        const r = rows[i]; r.classList.add('run');
+        if (s.wait) {
+          r.classList.add('wait');
+          const b = r.querySelector('.bar i'); void b.offsetWidth;
+          b.style.transition = `width ${s.wait * k}ms linear`; b.style.width = '100%';
+        }
+        timers.push(setTimeout(() => {
+          r.classList.remove('run'); r.classList.add('done');
+          r.querySelector('.ts').textContent = ((s.at + (s.wait || 40)) / 1000).toFixed(2) + ' s';
+          if (s.el) { $('#launch-empty').style.opacity = 0; s.el.classList.add('in'); }
+          if (i === STEPS.length - 1) { running = false; $('#run-state').textContent = 'Done. 5 of 5 steps.'; }
+        }, (s.wait || 90) * k));
+      }, (s.at + 300) * k));
+    });
+  }
+  $('#run7').addEventListener('click', runWorkflow);
+
+  /* Profiles and drag-to-assign */
+  const plist = $('#plist'), legend = $('#legend'), chipsEl = $('#chips'), foot = $('#legend-foot');
+  let cur = 'Productivity';
+  const custom = {}; // keys changed by dragging, per profile
+  plist.innerHTML = names.map((n, i) => `<li><button role="tab" data-p="${n}" aria-selected="${n === cur}"><span class="mono">P${i + 1}</span><b>${n}</b><small>${P[n].d}</small></button></li>`).join('');
+  function renderLegend(anim) {
+    const k = { ...P[cur].k, ...(custom[cur] || {}) };
+    legend.innerHTML = ORDER.map((n, i) => `<div class="cap digit${anim ? ' flip' : ''}" data-k="${n}" style="animation-delay:${anim ? i * 28 : 0}ms"><span class="n">${n}</span><span class="a">${k[n][0]}</span></div>`).join('');
+    plist.querySelectorAll('button').forEach(b => b.setAttribute('aria-selected', b.dataset.p === cur));
+  }
+  plist.addEventListener('click', e => {
+    const b = e.target.closest('button'); if (!b || b.dataset.p === cur) return;
+    cur = b.dataset.p; renderLegend(!reduce); foot.textContent = `${cur}: ${P[cur].d}`;
+  });
+  renderLegend(false);
+
+  const LIB = [['Spotify', 'APP', 'open Spotify'], ['Lock screen', 'SYS', 'lock the computer'], ['Type my email', 'TEXT', 'type a saved snippet'], ['Mute', 'MEDIA', 'media key: mute'], ['Screenshot', 'SYS', 'take a screenshot']];
+  chipsEl.innerHTML = LIB.map((l, i) => `<div class="chip" role="button" tabindex="0" aria-pressed="false" data-i="${i}">${l[0]}<span class="mono">${l[1]}</span></div>`).join('');
+  let drag = null, armed = null;
+  const unarm = () => { armed = null; chipsEl.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-pressed', 'false')); };
+  function assign(n, i) {
+    (custom[cur] ||= {})[n] = [LIB[i][0], LIB[i][2]];
+    renderLegend(false);
+    legend.querySelector(`[data-k="${n}"]`).classList.add('flip');
+    foot.textContent = `Key ${n} now runs “${LIB[i][0]}”.`;
+  }
+  // Pointer drag works with mouse and touch. Clicking a chip and then a key also works.
+  const keyAt = (x, y) => { const el = document.elementFromPoint(x, y); return el && el.closest('#legend .cap'); };
+  chipsEl.addEventListener('pointerdown', e => {
+    const c = e.target.closest('.chip'); if (!c) return;
+    drag = { c, i: +c.dataset.i, x: e.clientX, y: e.clientY, ghost: null, over: null };
+    c.setPointerCapture(e.pointerId);
+  });
+  chipsEl.addEventListener('pointermove', e => {
+    if (!drag) return;
+    if (!drag.ghost && Math.hypot(e.clientX - drag.x, e.clientY - drag.y) > 6) {
+      drag.ghost = drag.c.cloneNode(true); drag.ghost.classList.add('ghost'); drag.ghost.style.width = drag.c.offsetWidth + 'px'; document.body.appendChild(drag.ghost);
+    }
+    if (!drag.ghost) return;
+    drag.ghost.style.left = e.clientX - 20 + 'px'; drag.ghost.style.top = e.clientY - 18 + 'px';
+    const k = keyAt(e.clientX, e.clientY);
+    if (k !== drag.over) { drag.over && drag.over.classList.remove('drop'); k && k.classList.add('drop'); drag.over = k; }
+  });
+  const endDrag = () => {
+    if (!drag) return;
+    if (drag.ghost) {
+      drag.ghost.remove(); drag.over && drag.over.classList.remove('drop');
+      if (drag.over) { assign(+drag.over.dataset.k, drag.i); unarm(); }
+    } else {
+      const i = drag.i; unarm();
+      if (armed !== i) { armed = i; drag.c.setAttribute('aria-pressed', 'true'); foot.textContent = `Now click a key to put “${LIB[i][0]}” on it.`; }
+    }
+    drag = null;
+  };
+  chipsEl.addEventListener('pointerup', endDrag);
+  chipsEl.addEventListener('pointercancel', endDrag);
+  chipsEl.addEventListener('keydown', e => {
+    if (e.key !== 'Enter' && e.key !== ' ') return;
+    e.preventDefault(); const c = e.target.closest('.chip'); unarm(); armed = +c.dataset.i; c.setAttribute('aria-pressed', 'true');
+    foot.textContent = `Now press 1–9, or click a key, to put “${LIB[armed][0]}” on it.`;
+  });
+  legend.addEventListener('click', e => {
+    const k = e.target.closest('.cap'); if (!k) return;
+    tap(k);
+    if (armed !== null) { assign(+k.dataset.k, armed); unarm(); }
+  });
+
+  /* Keyboard */
+  addEventListener('keydown', e => {
+    if (e.metaKey || e.ctrlKey || e.altKey || e.target.closest('input, textarea')) return;
+    if (e.code === 'NumLock') { toggleNum(); return; }
+    const m = /^(?:Numpad|Digit)([1-9])$/.exec(e.code);
+    if (!m || e.repeat) return; // holding a key runs it once, like the app
+    const n = +m[1];
+    if (visible.has('hero')) return heroPress(n);
+    if (visible.has('workflow')) { if (n === 7) runWorkflow(); return; }
+    if (visible.has('profiles')) { const k = legend.querySelector(`[data-k="${n}"]`); tap(k); if (armed !== null) { assign(n, armed); unarm(); } return; }
+    if (visible.has('overlay')) return deckFlash(n);
+  });
+
+  /* Point the main button at this visitor's download */
   const ua = navigator.userAgent;
-  const os = /Windows/i.test(ua) ? 'win' : /Mac OS X|Macintosh/i.test(ua) && !/iPhone|iPad/i.test(ua) ? 'mac' : null;
+  const os = /Windows/i.test(ua) ? 'win' : (/Macintosh|Mac OS X/i.test(ua) && !/iPhone|iPad/i.test(ua)) ? 'mac' : null;
   if (os) {
-    document.getElementById('card-' + os).classList.add('yours');
-    const dl = document.getElementById('hero-dl');
-    dl.href = os === 'win'
-      ? 'https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck.exe'
-      : 'https://github.com/Brijesh-09/Numdeck/releases/latest/download/NumDeck-macOS.zip';
-    document.getElementById('hero-dl-label').textContent = os === 'win' ? 'Download for Windows' : 'Download for macOS';
-    document.getElementById('hero-note').innerHTML = `Free · ${os === 'win' ? 'Windows 10/11, 64-bit' : 'macOS 11 or later'} · <a href="#download">Other platforms</a>`;
+    const row = $('#row-' + os); row.classList.add('mine'); row.parentNode.prepend(row);
+    $('#hero-dl').href = row.querySelector('.btn').href;
+    $('#hero-dl-t').textContent = `Download for ${os === 'win' ? 'Windows' : 'macOS'}`;
   }
 })();
 </script>
